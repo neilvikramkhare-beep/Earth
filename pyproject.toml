@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "earth-language"
+version = "1.0.0"
+description = "Earth programming language runtime and standard library"
+readme = "README.md"
+requires-python = ">=3.9"
+
+[project.optional-dependencies]
+web = ["bottle", "fastapi", "uvicorn"]
+data = ["numpy", "pandas", "matplotlib", "seaborn", "Pillow"]
+security = ["cryptography", "requests", "beautifulsoup4"]
+
+[project.scripts]
+earth = "backend:main"
+
+[tool.setuptools]
+py-modules = ["backend", "earth_compiler"]
+packages = ["earth_stdlib"]
+package-dir = {earth_stdlib = "SL_Packages"}
+
+[tool.setuptools.package-data]
+earth_stdlib = ["*.sl", "*.et", "*.eh", "*.eth"]

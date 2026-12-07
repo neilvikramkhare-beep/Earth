@@ -2,10 +2,10 @@
 
 
 a = Analysis(
-    ['earth_compiler.py'],
+    ['backend.py'],
     pathex=[],
     binaries=[],
-    datas=[('SL_Packages', 'SL_Packages')],
+    datas=[],
     hiddenimports=[],
     hookspath=[],
     hooksconfig={},

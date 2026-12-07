@@ -1,1262 +1,1323 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Earth Programming Language - Official Documentation & Tutorials</title>
-    <meta name="description" content="Comprehensive GeeksforGeeks-style documentation, tutorials, and standard library reference for the Earth Programming Language.">
-    <style>
-        :root {
-            --primary: #10b981;
-            --primary-dark: #059669;
-            --primary-light: #34d399;
-            --gfg-green: #2f8d46;
-            --bg-main: #0b1120;
-            --bg-card: #131d33;
-            --bg-sidebar: #0f172a;
-            --bg-code: #060a12;
-            --border: #22304d;
-            --border-highlight: #3b82f6;
-            --text-main: #f1f5f9;
-            --text-muted: #94a3b8;
-            --text-accent: #38bdf8;
-            --keyword: #f43f5e;
-            --string: #a7f3d0;
-            --function: #38bdf8;
-            --comment: #64748b;
-            --number: #fbbf24;
-            --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4), 0 8px 10px -6px rgba(0, 0, 0, 0.3);
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", sans-serif;
-            background-color: var(--bg-main);
-            color: var(--text-main);
-            line-height: 1.65;
-            display: flex;
-            flex-direction: column;
-            min-height: 100vh;
-        }
-
-        /* Top Navigation Bar */
-        header.navbar {
-            background-color: var(--bg-sidebar);
-            border-bottom: 1px solid var(--border);
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            padding: 0 24px;
-            height: 64px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            font-size: 20px;
-            font-weight: 700;
-            color: #fff;
-            text-decoration: none;
-        }
-
-        .brand-logo {
-            width: 34px;
-            height: 34px;
-            background: linear-gradient(135deg, var(--primary), #3b82f6);
-            border-radius: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 18px;
-            font-weight: 900;
-            color: #fff;
-            box-shadow: 0 0 15px rgba(16, 185, 129, 0.4);
-        }
-
-        .brand-badge {
-            font-size: 11px;
-            background: rgba(16, 185, 129, 0.15);
-            color: var(--primary-light);
-            border: 1px solid rgba(16, 185, 129, 0.3);
-            padding: 2px 8px;
-            border-radius: 20px;
-            font-weight: 600;
-            text-transform: uppercase;
-        }
-
-        .nav-links {
-            display: flex;
-            align-items: center;
-            gap: 20px;
-            list-style: none;
-        }
-
-        .nav-links a {
-            color: var(--text-muted);
-            text-decoration: none;
-            font-size: 14px;
-            font-weight: 500;
-            transition: color 0.2s;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .nav-links a:hover, .nav-links a.active {
-            color: var(--primary-light);
-        }
-
-        .install-cta-btn {
-            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-            color: #fff !important;
-            padding: 8px 16px;
-            border-radius: 6px;
-            font-weight: 600 !important;
-            font-size: 13px !important;
-            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
-            transition: transform 0.15s, box-shadow 0.15s !important;
-        }
-
-        .install-cta-btn:hover {
-            transform: translateY(-1px);
-            box-shadow: 0 6px 16px rgba(16, 185, 129, 0.45);
-        }
-
-        .search-box {
-            position: relative;
-            width: 260px;
-        }
-
-        .search-box input {
-            width: 100%;
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 6px;
-            padding: 7px 12px 7px 34px;
-            font-size: 13px;
-            color: var(--text-main);
-            outline: none;
-            transition: border-color 0.2s;
-        }
-
-        .search-box input:focus {
-            border-color: var(--primary);
-        }
-
-        .search-icon {
-            position: absolute;
-            left: 10px;
-            top: 50%;
-            transform: translateY(-50%);
-            color: var(--text-muted);
-            font-size: 14px;
-        }
-
-        /* Layout Container */
-        .layout {
-            display: flex;
-            flex: 1;
-            max-width: 1600px;
-            width: 100%;
-            margin: 0 auto;
-        }
-
-        /* Sidebar Navigation */
-        aside.sidebar {
-            width: 320px;
-            background: var(--bg-sidebar);
-            border-right: 1px solid var(--border);
-            height: calc(100vh - 64px);
-            position: sticky;
-            top: 64px;
-            overflow-y: auto;
-            padding: 20px 12px;
-            scrollbar-width: thin;
-            scrollbar-color: var(--border) var(--bg-sidebar);
-        }
-
-        .sidebar-section-title {
-            font-size: 11px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.8px;
-            color: var(--text-muted);
-            padding: 12px 14px 6px 14px;
-            margin-top: 8px;
-        }
-
-        .nav-item {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 8px 14px;
-            color: #cbd5e1;
-            text-decoration: none;
-            font-size: 13.5px;
-            border-radius: 6px;
-            margin-bottom: 2px;
-            cursor: pointer;
-            transition: all 0.15s;
-        }
-
-        .nav-item:hover {
-            background: rgba(255, 255, 255, 0.04);
-            color: #fff;
-        }
-
-        .nav-item.active {
-            background: rgba(16, 185, 129, 0.12);
-            color: var(--primary-light);
-            font-weight: 600;
-            border-left: 3px solid var(--primary);
-        }
-
-        .nav-item .tag {
-            font-size: 10px;
-            background: rgba(56, 189, 248, 0.15);
-            color: var(--text-accent);
-            padding: 1px 6px;
-            border-radius: 4px;
-            font-weight: 600;
-        }
-
-        /* Main Documentation Area */
-        main.content {
-            flex: 1;
-            padding: 36px 48px;
-            max-width: 980px;
-            overflow-x: hidden;
-        }
-
-        .breadcrumbs {
-            font-size: 13px;
-            color: var(--text-muted);
-            margin-bottom: 12px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .breadcrumbs a {
-            color: var(--text-accent);
-            text-decoration: none;
-        }
-
-        h1.article-title {
-            font-size: 32px;
-            font-weight: 800;
-            color: #fff;
-            margin-bottom: 14px;
-            line-height: 1.25;
-        }
-
-        .article-meta {
-            display: flex;
-            align-items: center;
-            gap: 16px;
-            padding-bottom: 20px;
-            border-bottom: 1px solid var(--border);
-            margin-bottom: 28px;
-            font-size: 13px;
-            color: var(--text-muted);
-        }
-
-        .meta-pill {
-            background: rgba(16, 185, 129, 0.12);
-            color: var(--primary-light);
-            padding: 3px 10px;
-            border-radius: 14px;
-            font-weight: 600;
-        }
-
-        /* Banner Callout */
-        .download-hero-card {
-            background: linear-gradient(135deg, rgba(16, 185, 129, 0.15), rgba(59, 130, 246, 0.1));
-            border: 1px solid rgba(16, 185, 129, 0.35);
-            border-radius: 12px;
-            padding: 24px;
-            margin-bottom: 36px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 24px;
-            box-shadow: var(--shadow);
-        }
-
-        .download-hero-card h3 {
-            font-size: 20px;
-            color: #fff;
-            margin-bottom: 8px;
-        }
-
-        .download-hero-card p {
-            font-size: 14px;
-            color: #cbd5e1;
-            max-width: 540px;
-        }
-
-        .btn-download-main {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            background: linear-gradient(135deg, #10b981, #059669);
-            color: #ffffff;
-            font-size: 15px;
-            font-weight: 700;
-            padding: 14px 26px;
-            border-radius: 8px;
-            text-decoration: none;
-            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
-            white-space: nowrap;
-            transition: all 0.2s;
-        }
-
-        .btn-download-main:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 25px rgba(16, 185, 129, 0.55);
-            background: linear-gradient(135deg, #34d399, #10b981);
-        }
-
-        /* Typography & Content Sections */
-        h2.section-heading {
-            font-size: 22px;
-            font-weight: 700;
-            color: #f8fafc;
-            margin: 36px 0 16px 0;
-            padding-bottom: 8px;
-            border-bottom: 1px solid var(--border);
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        h3.subsection-heading {
-            font-size: 17px;
-            font-weight: 600;
-            color: var(--text-accent);
-            margin: 24px 0 10px 0;
-        }
-
-        p {
-            margin-bottom: 16px;
-            font-size: 15px;
-            color: #cbd5e1;
-        }
-
-        ul, ol {
-            margin: 0 0 20px 24px;
-            color: #cbd5e1;
-            font-size: 15px;
-        }
-
-        li {
-            margin-bottom: 6px;
-        }
-
-        /* Code Blocks & Playground */
-        .code-container {
-            background: var(--bg-code);
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            margin: 20px 0;
-            overflow: hidden;
-            box-shadow: var(--shadow);
-        }
-
-        .code-header {
-            background: #111827;
-            padding: 8px 16px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            border-bottom: 1px solid var(--border);
-            font-size: 12px;
-            color: var(--text-muted);
-        }
-
-        .code-lang {
-            font-weight: 700;
-            color: var(--primary-light);
-            text-transform: uppercase;
-        }
-
-        .code-actions {
-            display: flex;
-            gap: 10px;
-        }
-
-        .btn-action {
-            background: transparent;
-            border: 1px solid var(--border);
-            color: var(--text-muted);
-            padding: 4px 10px;
-            border-radius: 4px;
-            font-size: 12px;
-            cursor: pointer;
-            transition: all 0.15s;
-        }
-
-        .btn-action:hover {
-            color: #fff;
-            border-color: var(--primary);
-        }
-
-        pre.code-block {
-            padding: 16px;
-            overflow-x: auto;
-            font-family: "Fira Code", Consolas, "Courier New", monospace;
-            font-size: 13.5px;
-            line-height: 1.6;
-            color: #e2e8f0;
-        }
-
-        .output-container {
-            background: #090e17;
-            border-top: 1px dashed var(--border);
-            padding: 12px 16px;
-            font-family: "Fira Code", Consolas, monospace;
-            font-size: 13px;
-            color: #a7f3d0;
-        }
-
-        .output-label {
-            font-size: 11px;
-            color: var(--text-muted);
-            text-transform: uppercase;
-            font-weight: 700;
-            margin-bottom: 4px;
-        }
-
-        /* Complexity Table */
-        table.complexity-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin: 20px 0;
-            background: var(--bg-card);
-            border-radius: 8px;
-            overflow: hidden;
-            border: 1px solid var(--border);
-        }
-
-        table.complexity-table th, table.complexity-table td {
-            padding: 12px 16px;
-            text-align: left;
-            border-bottom: 1px solid var(--border);
-            font-size: 14px;
-        }
-
-        table.complexity-table th {
-            background: #1e293b;
-            color: #f8fafc;
-            font-weight: 600;
-        }
-
-        table.complexity-table tr:last-child td {
-            border-bottom: none;
-        }
-
-        /* Interactive Web Playground */
-        .playground-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 24px;
-            margin: 32px 0;
-            box-shadow: var(--shadow);
-        }
-
-        .playground-toolbar {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 14px;
-            flex-wrap: wrap;
-            gap: 12px;
-        }
-
-        .template-select {
-            background: var(--bg-code);
-            border: 1px solid var(--border);
-            color: var(--text-main);
-            padding: 6px 12px;
-            border-radius: 6px;
-            font-size: 13px;
-            outline: none;
-        }
-
-        textarea.editor-input {
-            width: 100%;
-            height: 220px;
-            background: var(--bg-code);
-            color: #38bdf8;
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 14px;
-            font-family: "Fira Code", Consolas, monospace;
-            font-size: 13.5px;
-            resize: vertical;
-            outline: none;
-        }
-
-        textarea.editor-input:focus {
-            border-color: var(--primary);
-        }
-
-        .terminal-display {
-            background: #05080e;
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 14px;
-            margin-top: 14px;
-            font-family: "Fira Code", Consolas, monospace;
-            font-size: 13px;
-            color: #34d399;
-            min-height: 100px;
-            max-height: 260px;
-            overflow-y: auto;
-            white-space: pre-wrap;
-        }
-
-        .btn-run {
-            background: var(--primary);
-            color: #fff;
-            border: none;
-            padding: 8px 18px;
-            border-radius: 6px;
-            font-weight: 700;
-            font-size: 13px;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            transition: all 0.15s;
-        }
-
-        .btn-run:hover {
-            background: var(--primary-light);
-            color: #000;
-        }
-
-        /* Right Navigation TOC */
-        aside.toc {
-            width: 260px;
-            padding: 36px 16px;
-            position: sticky;
-            top: 64px;
-            height: calc(100vh - 64px);
-            overflow-y: auto;
-            border-left: 1px solid var(--border);
-            display: none;
-        }
-
-        @media (min-width: 1200px) {
-            aside.toc {
-                display: block;
-            }
-        }
-
-        .toc-title {
-            font-size: 12px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.8px;
-            color: var(--text-muted);
-            margin-bottom: 14px;
-        }
-
-        .toc-links {
-            list-style: none;
-        }
-
-        .toc-links a {
-            display: block;
-            color: #94a3b8;
-            text-decoration: none;
-            font-size: 13px;
-            padding: 5px 0;
-            transition: color 0.15s;
-        }
-
-        .toc-links a:hover {
-            color: var(--primary-light);
-        }
-
-        /* Footer */
-        footer.footer {
-            background: var(--bg-sidebar);
-            border-top: 1px solid var(--border);
-            padding: 32px 24px;
-            text-align: center;
-            font-size: 13px;
-            color: var(--text-muted);
-            margin-top: auto;
-        }
-
-        footer a {
-            color: var(--primary-light);
-            text-decoration: none;
-        }
-
-        /* Responsive */
-        @media (max-width: 900px) {
-            .layout {
-                flex-direction: column;
-            }
-            aside.sidebar {
-                width: 100%;
-                height: auto;
-                position: relative;
-                top: 0;
-                border-right: none;
-                border-bottom: 1px solid var(--border);
-            }
-            main.content {
-                padding: 24px;
-            }
-            .download-hero-card {
-                flex-direction: column;
-                align-items: flex-start;
-            }
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8f5">
+  <meta name="description" content="Learn Earth, a readable Python-like programming language. Explore its syntax, functions, classes, modules, standard library, CLI, project setup, and practical examples.">
+  <meta name="keywords" content="Earth programming language, Earth language tutorial, learn Earth, Earth language documentation, Python-like language">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Earth Language — Learn by building">
+  <meta property="og:description" content="A practical, detailed guide to the Earth programming language, from your first program to modules and project workflows.">
+  <meta name="twitter:card" content="summary">
+  <title>Earth Language Tutorial &amp; Documentation — Learn Earth</title>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Earth Programming Language",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Windows, macOS, Linux",
+    "description": "A Python-like programming language with an Earth-source transpiler, command-line tools, an editor, and a standard-library collection."
+  }
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f7f8f5;
+      --surface: #fff;
+      --ink: #17231d;
+      --muted: #65736b;
+      --line: #e3e8e2;
+      --green: #237a52;
+      --green-dark: #15583a;
+      --green-pale: #e8f4ec;
+      --lime: #d7ed9f;
+      --code: #14221c;
+      --code-ink: #e7f2e9;
+      --blue: #a7d8ff;
+      --gold: #f4c970;
+      --shadow: 0 16px 42px rgba(34, 57, 42, .08);
+      --radius: 16px;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 16px/1.7 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    a { color: var(--green-dark); text-underline-offset: 3px; }
+    a:hover { color: var(--green); }
+    button, input, textarea { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    :focus-visible { outline: 3px solid #6fae83; outline-offset: 3px; }
+    code, pre, kbd { font-family: "Cascadia Code", "SFMono-Regular", Consolas, "Liberation Mono", monospace; }
+    code:not(pre code) {
+      padding: .12em .38em;
+      border: 1px solid #e1e9e1;
+      border-radius: 5px;
+      background: #eff4ef;
+      color: #225a3b;
+      font-size: .9em;
+    }
+    .skip-link {
+      position: fixed; top: 8px; left: 8px; z-index: 20;
+      padding: 10px 14px; transform: translateY(-160%);
+      border-radius: 8px; background: var(--ink); color: #fff;
+    }
+    .skip-link:focus { transform: translateY(0); }
+
+    .topbar {
+      position: sticky; z-index: 10; top: 0;
+      display: flex; align-items: center; gap: 26px;
+      min-height: 72px; padding: 0 max(24px, calc((100% - 1440px) / 2));
+      border-bottom: 1px solid rgba(218, 226, 218, .9);
+      background: rgba(255,255,255,.94); backdrop-filter: blur(14px);
+    }
+    .brand { display: inline-flex; align-items: center; gap: 11px; color: var(--ink); text-decoration: none; flex: 0 0 auto; }
+    .brand-mark {
+      display: grid; width: 38px; height: 38px; place-items: center;
+      border-radius: 12px; background: var(--green); color: #fff;
+      font-family: Georgia, serif; font-size: 24px; font-weight: 700;
+    }
+    .brand-name { font-size: 17px; font-weight: 780; letter-spacing: -.04em; }
+    .brand-sub { display: block; margin-top: -3px; color: var(--muted); font-size: 11px; font-weight: 500; letter-spacing: .01em; }
+    .toplinks { display: flex; align-items: center; gap: 21px; margin-left: auto; }
+    .toplinks a { color: #536057; font-size: 13px; font-weight: 620; text-decoration: none; }
+    .toplinks a:hover { color: var(--green); }
+    .search-wrap { position: relative; width: min(250px, 23vw); }
+    .search-wrap label { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #768178; font-size: 14px; }
+    .search-wrap input {
+      width: 100%; padding: 9px 12px 9px 36px;
+      border: 1px solid var(--line); border-radius: 9px;
+      background: #f9faf8; color: var(--ink); font-size: 13px;
+    }
+    .top-cta {
+      padding: 9px 14px; border-radius: 9px; background: var(--green);
+      color: #fff !important; font-size: 13px !important; font-weight: 700 !important;
+      text-decoration: none; white-space: nowrap;
+    }
+    .menu-toggle {
+      display: none; margin-left: auto; padding: 8px 11px;
+      border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink);
+    }
+
+    .page-grid {
+      display: grid; grid-template-columns: 248px minmax(0, 800px) 190px;
+      column-gap: 42px; align-items: start;
+      width: min(1380px, 100%); margin: 0 auto; padding: 0 28px;
+    }
+    .sidebar {
+      position: sticky; top: 72px; height: calc(100vh - 72px);
+      overflow: auto; padding: 24px 12px 28px 0;
+      scrollbar-width: thin; scrollbar-color: #d6dfd6 transparent;
+    }
+    .nav-group { margin: 0 0 20px; }
+    .nav-heading {
+      margin: 0 0 7px; padding: 0 10px; color: #829087;
+      font-size: 10px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
+    }
+    .side-link {
+      display: block; margin: 2px 0; padding: 7px 10px;
+      border-radius: 7px; color: #4f5d53; font-size: 13px;
+      text-decoration: none; transition: background .15s, color .15s;
+    }
+    .side-link:hover, .side-link.active { background: var(--green-pale); color: var(--green-dark); }
+    .side-link.active { font-weight: 720; }
+    .side-link[hidden] { display: none; }
+    main { min-width: 0; padding: 38px 0 90px; }
+    .right-rail { position: sticky; top: 94px; padding-top: 42px; }
+    .rail-title { margin: 0 0 11px; color: #89938b; font-size: 10px; font-weight: 800; letter-spacing: .11em; text-transform: uppercase; }
+    .rail-links { margin: 0 0 28px; padding: 0; list-style: none; }
+    .rail-links li { margin: 0 0 7px; }
+    .rail-links a { color: #69756d; font-size: 12px; text-decoration: none; }
+    .rail-links a:hover { color: var(--green); }
+    .rail-note { padding: 14px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+    .rail-note strong { display: block; margin-bottom: 5px; font-size: 12px; }
+    .rail-note p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.6; }
+
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px; margin-bottom: 17px;
+      color: var(--green-dark); font-size: 11px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase;
+    }
+    .eyebrow::before { width: 20px; height: 2px; background: var(--green); content: ""; }
+    h1, h2, h3 { color: #18251d; line-height: 1.2; letter-spacing: -.035em; }
+    h1 { max-width: 740px; margin: 0 0 18px; font-size: clamp(42px, 6vw, 66px); font-weight: 780; }
+    h1 span { color: var(--green); }
+    .hero-copy { max-width: 680px; margin: 0 0 25px; color: #59685e; font-size: 18px; line-height: 1.65; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 24px; }
+    .button {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 43px; padding: 10px 16px; border: 1px solid var(--green);
+      border-radius: 9px; background: var(--green); color: #fff;
+      font-size: 13px; font-weight: 720; text-decoration: none; cursor: pointer;
+    }
+    .button:hover { background: var(--green-dark); color: #fff; }
+    .button.secondary { border-color: var(--line); background: #fff; color: #34443a; }
+    .button.secondary:hover { border-color: #a9c5ae; background: #f4f8f3; color: var(--green-dark); }
+    .hero-facts { display: flex; flex-wrap: wrap; gap: 9px; margin: 0 0 37px; }
+    .fact { padding: 6px 10px; border: 1px solid #e1e8df; border-radius: 99px; background: rgba(255,255,255,.74); color: #536257; font-size: 11px; font-weight: 650; }
+
+    .hero-code {
+      position: relative; overflow: hidden; margin: 0 0 45px;
+      border: 1px solid #263a30; border-radius: 15px; background: var(--code);
+      box-shadow: var(--shadow);
+    }
+    .code-titlebar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 16px; border-bottom: 1px solid #2a3c32; color: #a9b9ae; font-size: 11px; }
+    .window-dots { display: flex; gap: 5px; }
+    .window-dots i { width: 8px; height: 8px; border-radius: 50%; background: #65796c; }
+    .hero-code pre { overflow: auto; margin: 0; padding: 20px; color: var(--code-ink); font-size: 13px; line-height: 1.8; }
+    .hero-code .kw { color: #b6d6ff; }
+    .hero-code .str { color: #c7eca4; }
+    .hero-code .cm { color: #91a397; }
+    .code-foot { padding: 0 20px 16px; color: #9bab9f; font-size: 11px; }
+
+    .learning-path {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 0 0 46px;
+    }
+    .path-card { padding: 15px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+    .path-number { display: inline-grid; width: 25px; height: 25px; place-items: center; margin-bottom: 9px; border-radius: 8px; background: var(--green-pale); color: var(--green-dark); font-size: 11px; font-weight: 800; }
+    .path-card strong { display: block; margin-bottom: 3px; font-size: 13px; }
+    .path-card span:last-child { color: var(--muted); font-size: 11px; }
+
+    .lesson { margin: 0 0 62px; scroll-margin-top: 94px; }
+    .lesson[hidden] { display: none; }
+    .lesson-kicker { margin: 0 0 7px; color: var(--green); font-size: 10px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+    h2 { margin: 0 0 15px; font-size: 29px; font-weight: 760; }
+    h3 { margin: 27px 0 10px; font-size: 19px; font-weight: 720; }
+    p { margin: 0 0 15px; color: #4f5c53; }
+    ul, ol { margin: 0 0 18px; padding-left: 22px; color: #4f5c53; }
+    li { margin: 5px 0; padding-left: 2px; }
+    .lead { color: #54635a; font-size: 16px; }
+    .callout {
+      margin: 19px 0; padding: 15px 17px; border: 1px solid #dce9dc;
+      border-left: 3px solid var(--green); border-radius: 10px; background: #f0f7ef;
+      color: #435448; font-size: 13px;
+    }
+    .callout strong { color: #244c34; }
+    .callout.warn { border-color: #f0e2c7; border-left-color: #c78d29; background: #fff9ed; }
+    .callout.warn strong { color: #735119; }
+    .codebox { overflow: hidden; margin: 16px 0 20px; border: 1px solid #263a30; border-radius: 12px; background: var(--code); }
+    .codebox-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 13px; border-bottom: 1px solid #2a3c32; color: #acbbb0; font-size: 10px; }
+    .copy-btn { padding: 5px 9px; border: 1px solid #486052; border-radius: 6px; background: transparent; color: #d3e2d7; font-size: 10px; cursor: pointer; }
+    .copy-btn:hover { border-color: #9dc5a6; color: #fff; }
+    .codebox pre { overflow: auto; margin: 0; padding: 15px; color: var(--code-ink); font-size: 12px; line-height: 1.75; tab-size: 4; }
+    .output { padding: 11px 15px; border-top: 1px dashed #354a3c; color: #c5e1c7; font: 11px/1.6 "Cascadia Code", Consolas, monospace; white-space: pre-wrap; }
+    .output-label { display: block; margin-bottom: 4px; color: #9bac9f; font: 800 9px/1.4 ui-sans-serif, system-ui, sans-serif; letter-spacing: .1em; text-transform: uppercase; }
+    .table-wrap { overflow-x: auto; margin: 17px 0 21px; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid #edf0ec; text-align: left; vertical-align: top; }
+    th { background: #f2f6f1; color: #36483b; font-size: 11px; font-weight: 760; }
+    tr:last-child td { border-bottom: 0; }
+    .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 11px; margin: 16px 0; }
+    .info-card { padding: 15px; border: 1px solid var(--line); border-radius: 11px; background: #fff; }
+    .info-card h3 { margin: 0 0 7px; font-size: 14px; }
+    .info-card p { margin: 0; font-size: 12px; }
+    .inline-list { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0 18px; }
+    .inline-list code { font-size: 11px !important; }
+
+    .lab {
+      overflow: hidden; margin: 19px 0; border: 1px solid #dce4dc;
+      border-radius: 14px; background: #fff; box-shadow: var(--shadow);
+    }
+    .lab-heading { padding: 15px 17px 3px; }
+    .lab-heading strong { display: block; font-size: 14px; }
+    .lab-heading p { margin: 4px 0 10px; font-size: 12px; }
+    .lab textarea {
+      display: block; width: calc(100% - 28px); min-height: 190px; resize: vertical;
+      margin: 0 14px; padding: 13px; border: 1px solid #2b4034; border-radius: 9px;
+      background: var(--code); color: #e7f2e9; font: 12px/1.7 "Cascadia Code", Consolas, monospace;
+      tab-size: 4;
+    }
+    .lab-actions { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 14px 14px; }
+    .status { align-self: center; color: var(--muted); font-size: 11px; }
+    .video-lessons { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 20px 0 29px; }
+    .video-card { overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+    .video-screen {
+      position: relative; display: grid; min-height: 145px; place-items: center;
+      overflow: hidden; background: #eaf3e9;
+    }
+    .video-screen::before, .video-screen::after {
+      position: absolute; width: 145px; height: 145px; border: 1px solid rgba(35,122,82,.12);
+      border-radius: 50%; content: ""; transform: scale(.7);
+    }
+    .video-screen::after { width: 205px; height: 205px; }
+    .video-visual { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 18px; }
+    .video-code {
+      width: 76%; padding: 12px 14px; border: 1px solid #2e4537; border-radius: 8px;
+      background: #172820; box-shadow: 0 9px 24px rgba(32,61,42,.16); color: #e9f4e8;
+      font: 10px/1.8 "Cascadia Code", Consolas, monospace;
+    }
+    .video-code span { color: #bee39a; }
+    .video-code i { display: block; width: 84%; height: 5px; margin: 6px 0; border-radius: 4px; background: #76917c; opacity: .8; }
+    .video-code i:nth-child(3) { width: 64%; margin-left: 12px; background: #a5c4aa; }
+    .video-code i:nth-child(4) { width: 74%; margin-left: 12px; background: #a5c4aa; }
+    .video-flow-node {
+      display: grid; width: 50px; height: 50px; place-items: center;
+      border: 1px solid #b6d5b8; border-radius: 12px; background: #fff;
+      color: var(--green-dark); font-size: 11px; font-weight: 800;
+      box-shadow: 0 6px 16px rgba(37,76,45,.08);
+    }
+    .video-flow-arrow { color: var(--green); font-size: 22px; font-weight: 800; }
+    .video-loop-track { position: relative; display: flex; width: 174px; height: 82px; align-items: center; justify-content: space-between; }
+    .video-loop-track::before { position: absolute; inset: 7px 15px; border: 2px dashed #9abc9e; border-radius: 50%; content: ""; }
+    .loop-dot { position: relative; display: grid; width: 37px; height: 37px; place-items: center; border: 1px solid #bdd5bf; border-radius: 50%; background: #fff; color: var(--green-dark); font: 11px "Cascadia Code", Consolas, monospace; }
+    .video-caption { min-height: 60px; margin: 0; padding: 12px 13px 5px; color: #526157; font-size: 11px; line-height: 1.55; }
+    .video-controls { display: flex; align-items: center; gap: 7px; padding: 7px 12px 12px; }
+    .video-control {
+      padding: 6px 9px; border: 1px solid #dfe7df; border-radius: 7px;
+      background: #f7faf6; color: #344a39; font-size: 10px; font-weight: 720; cursor: pointer;
+    }
+    .video-control:hover { border-color: #9cbea3; background: var(--green-pale); }
+    .video-duration { margin-left: auto; color: #78847b; font-size: 9px; white-space: nowrap; }
+    .video-card.is-playing .video-code { animation: code-float 2.8s ease-in-out infinite alternate; }
+    .video-card.is-playing .video-flow-arrow { animation: arrow-pulse .85s ease-in-out infinite alternate; }
+    .video-card.is-playing .loop-dot { animation: loop-bob 1.2s ease-in-out infinite alternate; }
+    .video-card.is-playing .loop-dot:nth-child(2) { animation-delay: .2s; }
+    .video-card.is-playing .loop-dot:nth-child(3) { animation-delay: .4s; }
+    @keyframes code-float { to { transform: translateY(-4px); box-shadow: 0 13px 28px rgba(32,61,42,.2); } }
+    @keyframes arrow-pulse { to { transform: translateX(5px); opacity: .55; } }
+    @keyframes loop-bob { to { transform: translateY(-6px); background: #f2f8e9; } }
+    .search-status { min-height: 20px; margin: -25px 0 30px; color: #66776b; font-size: 12px; }
+    .empty-state { display: none; padding: 18px; border: 1px dashed #bfcdbf; border-radius: 11px; color: var(--muted); text-align: center; }
+    .footer { padding: 29px 20px; border-top: 1px solid var(--line); background: #fff; color: #748077; text-align: center; font-size: 11px; }
+    .footer p { margin: 0; color: inherit; font-size: inherit; }
+    .footer a { color: var(--green-dark); }
+
+    @media (max-width: 1190px) {
+      .page-grid { grid-template-columns: 220px minmax(0, 800px); justify-content: center; gap: 30px; }
+      .right-rail { display: none; }
+      .topbar { gap: 17px; }
+      .toplinks { gap: 13px; }
+    }
+    @media (max-width: 820px) {
+      .topbar { min-height: 62px; padding: 0 17px; gap: 10px; }
+      .toplinks { display: none; }
+      .search-wrap { width: min(240px, 40vw); margin-left: auto; }
+      .menu-toggle { display: inline-flex; }
+      .page-grid { display: block; padding: 0 20px; }
+      .sidebar {
+        display: none; position: fixed; z-index: 9; top: 62px; left: 0; right: 0;
+        width: 100%; height: calc(100dvh - 62px); padding: 17px 20px 30px;
+        border-bottom: 1px solid var(--line); background: var(--paper);
+      }
+      body.menu-open .sidebar { display: block; }
+      main { padding-top: 30px; }
+    }
+    @media (max-width: 560px) {
+      .brand-name { font-size: 15px; }
+      .brand-sub { display: none; }
+      .brand-mark { width: 34px; height: 34px; }
+      .search-wrap { width: 40px; }
+      .search-wrap input { padding-left: 34px; }
+      .search-wrap input::placeholder { color: transparent; }
+      .search-wrap:focus-within { position: absolute; left: 15px; right: 105px; width: auto; }
+      .search-wrap:focus-within input::placeholder { color: #89938b; }
+      .menu-toggle { padding: 7px 9px; font-size: 12px; }
+      .page-grid { padding: 0 17px; }
+      h1 { font-size: 43px; }
+      .hero-copy { font-size: 16px; }
+      .learning-path { grid-template-columns: 1fr; }
+      .path-card { display: flex; align-items: center; gap: 10px; padding: 10px 12px; }
+      .path-number { flex: 0 0 auto; margin: 0; }
+      .path-card strong { display: inline; }
+      .path-card span:last-child { display: none; }
+      .cards { grid-template-columns: 1fr; }
+      .video-lessons { grid-template-columns: 1fr; }
+      .video-screen { min-height: 165px; }
+      h2 { font-size: 25px; }
+      .lesson { margin-bottom: 47px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+      .video-card.is-playing .video-code, .video-card.is-playing .video-flow-arrow, .video-card.is-playing .loop-dot { animation: none; }
+    }
+  </style>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to lessons</a>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Earth Language home">
+      <span class="brand-mark" aria-hidden="true">E</span>
+      <span class="brand-name">Earth Language<span class="brand-sub">Learn by building</span></span>
+    </a>
+    <nav class="toplinks" aria-label="Primary navigation">
+      <a href="#start">Get started</a>
+      <a href="#fundamentals">Fundamentals</a>
+      <a href="#reference">Reference</a>
+    </nav>
+    <div class="search-wrap">
+      <label for="lesson-search" aria-hidden="true">⌕</label>
+      <input id="lesson-search" type="search" placeholder="Search lessons…" autocomplete="off" aria-label="Search lessons">
+    </div>
+    <a class="top-cta" href="#start">Start learning <span aria-hidden="true">→</span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="lesson-nav">Lessons</button>
+  </header>
 
-    <!-- Header Navigation -->
-    <header class="navbar">
-        <a href="#intro" class="brand">
-            <div class="brand-logo">E</div>
-            <span>Earth Lang</span>
-            <span class="brand-badge">v1.0.0 Stable</span>
-        </a>
+  <div class="page-grid" id="top">
+    <nav class="sidebar" id="lesson-nav" aria-label="Lesson navigation">
+      <div class="nav-group">
+        <p class="nav-heading">Begin here</p>
+        <a class="side-link active" href="#overview">Welcome to Earth</a>
+        <a class="side-link" href="#start">Install &amp; run</a>
+        <a class="side-link" href="#first-program">Your first program</a>
+        <a class="side-link" href="#code-lab">Code lab</a>
+      </div>
+      <div class="nav-group">
+        <p class="nav-heading">Language fundamentals</p>
+        <a class="side-link" href="#syntax">Syntax &amp; formatting</a>
+        <a class="side-link" href="#values">Variables &amp; values</a>
+        <a class="side-link" href="#operators">Operators &amp; expressions</a>
+        <a class="side-link" href="#control-flow">Conditions &amp; loops</a>
+        <a class="side-link" href="#functions">Functions</a>
+        <a class="side-link" href="#collections">Strings &amp; collections</a>
+        <a class="side-link" href="#errors">Errors &amp; exceptions</a>
+      </div>
+      <div class="nav-group">
+        <p class="nav-heading">Build programs</p>
+        <a class="side-link" href="#classes">Classes &amp; objects</a>
+        <a class="side-link" href="#modules">Modules &amp; imports</a>
+        <a class="side-link" href="#standard-library">Standard library</a>
+        <a class="side-link" href="#projects">Projects &amp; packages</a>
+        <a class="side-link" href="#tools">CLI, IDE &amp; VS Code</a>
+        <a class="side-link" href="#web-interop">Web &amp; interoperability</a>
+        <a class="side-link" href="#algorithms">Algorithms &amp; practice</a>
+      </div>
+      <div class="nav-group">
+        <p class="nav-heading">Look it up</p>
+        <a class="side-link" href="#reference">Quick reference</a>
+        <a class="side-link" href="#faq">FAQ</a>
+      </div>
+    </nav>
 
-        <div class="search-box">
-            <span class="search-icon">&#128269;</span>
-            <input type="text" id="searchInput" placeholder="Search DSA, packages, syntax..." onkeyup="filterTopics()">
+    <main id="main-content">
+      <section class="lesson" id="overview" data-search="overview introduction earth programming language python like transpiler">
+        <div class="eyebrow">The Earth language guide</div>
+        <h1>Write clearly.<br><span>Build with Earth.</span></h1>
+        <p class="hero-copy">Earth is a readable, Python-like programming language. Learn its syntax step by step, understand how the runtime works, and build small programs you can run on your own computer.</p>
+        <div class="hero-actions">
+          <a class="button" href="#start">Start the tutorial <span aria-hidden="true">→</span></a>
+          <a class="button secondary" href="#reference">Browse the language reference</a>
+          <a class="button secondary" href="./earth.exe" download="earth.exe">Download Earth for Windows</a>
         </div>
+        <div class="hero-facts" aria-label="Earth language facts">
+          <span class="fact">Python 3.9+ runtime</span>
+          <span class="fact">Readable, indented syntax</span>
+          <span class="fact">Windows · macOS · Linux</span>
+          <span class="fact">.sl · .et · .eh · .eth</span>
+        </div>
+        <div class="hero-code" aria-label="Earth code example">
+          <div class="code-titlebar"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>hello.et</span><span>Earth</span></div>
+          <pre><code><span class="cm"># A small Earth program</span>
+<span class="kw">define</span> greet(name):
+    message = <span class="str">"Hello, "</span> + name
+    print(message)
 
-        <ul class="nav-links">
-            <li><a href="#quickstart">Quickstart</a></li>
-            <li><a href="#dsa">Algorithms</a></li>
-            <li><a href="#packages">253 Packages</a></li>
-            <li><a href="#playground">Playground</a></li>
-            <li><a href="#installation" class="install-cta-btn">&#128229; Install Earth.exe</a></li>
+greet(<span class="str">"world"</span>)</code></pre>
+          <div class="code-foot">Earth source is transpiled to Python and executed by the Earth runtime.</div>
+        </div>
+        <div class="learning-path" aria-label="Suggested learning path">
+          <a class="path-card" href="#start"><span class="path-number">01</span><span><strong>Set up Earth</strong><br><span>Install and run your first file</span></span></a>
+          <a class="path-card" href="#fundamentals"><span class="path-number">02</span><span><strong>Learn the language</strong><br><span>Values, control flow and functions</span></span></a>
+          <a class="path-card" href="#projects"><span class="path-number">03</span><span><strong>Build a project</strong><br><span>Modules, packages and tools</span></span></a>
+        </div>
+      </section>
+
+      <p class="search-status" id="search-status" role="status" aria-live="polite"></p>
+      <div class="empty-state" id="empty-state">No lesson matches that search. Try another word, such as “function”, “import” or “loop”.</div>
+
+      <section class="lesson" id="start" data-search="install setup windows macos linux python pip earth command line">
+        <p class="lesson-kicker">01 · Getting started</p>
+        <h2>Install Earth and run a program</h2>
+        <p class="lead">Earth runs on Python 3.9 or later. The cross-platform package installs the Earth command-line runtime into your active Python environment.</p>
+        <div class="callout">
+          <strong>Want the standalone Windows installer?</strong>
+          <a class="button" href="./earth.exe" download="earth.exe" style="margin: 8px 0 0">Download earth.exe · Windows x64</a>
+          <p style="margin: 8px 0 0">This download is the Windows x64 executable included with this website. After downloading, open PowerShell in its folder and run <code>.\earth.exe install</code>. For macOS and Linux, follow the Python installation steps below.</p>
+        </div>
+        <h3>Watch: three short Earth lessons</h3>
+        <p>Original AI-authored explainers, animated right here on the page. Captions always work; optional spoken narration uses your browser’s built-in voice. No external video host or stock footage is used.</p>
+        <div class="video-lessons" aria-label="Animated Earth language lessons">
+          <article class="video-card" data-captions="Earth programs use readable, indented statements. This example calls print to show a greeting.|A name stores a value that you can reuse later.|Save the code in a file ending in et, then run it with the Earth command.">
+            <div class="video-screen" aria-hidden="true">
+              <div class="video-visual"><div class="video-code"><span>hello.et</span><i></i><i></i><i></i></div></div>
+            </div>
+            <p class="video-caption" aria-live="polite">Lesson 1 · Your first Earth program — press Play to begin.</p>
+            <div class="video-controls">
+              <button class="video-control video-play" type="button" aria-pressed="false">Play lesson</button>
+              <button class="video-control video-restart" type="button">Restart</button>
+              <span class="video-duration">~20 sec</span>
+            </div>
+          </article>
+          <article class="video-card" data-captions="A function is a reusable block of code. Define it once, then call it whenever you need it.|Parameters are the input names between the parentheses.|Return sends a result back to the code that called the function.">
+            <div class="video-screen" aria-hidden="true">
+              <div class="video-visual"><span class="video-flow-node">input</span><span class="video-flow-arrow">→</span><span class="video-flow-node">define</span><span class="video-flow-arrow">→</span><span class="video-flow-node">return</span></div>
+            </div>
+            <p class="video-caption" aria-live="polite">Lesson 2 · Functions and reusable code — press Play to begin.</p>
+            <div class="video-controls">
+              <button class="video-control video-play" type="button" aria-pressed="false">Play lesson</button>
+              <button class="video-control video-restart" type="button">Restart</button>
+              <span class="video-duration">~20 sec</span>
+            </div>
+          </article>
+          <article class="video-card" data-captions="A loop repeats a block of instructions for each item in a sequence.|The for keyword introduces the loop. The indented lines form its body.|When the items are done, execution continues after the loop.">
+            <div class="video-screen" aria-hidden="true">
+              <div class="video-visual"><div class="video-loop-track"><span class="loop-dot">1</span><span class="loop-dot">2</span><span class="loop-dot">3</span></div></div>
+            </div>
+            <p class="video-caption" aria-live="polite">Lesson 3 · Loops and repetition — press Play to begin.</p>
+            <div class="video-controls">
+              <button class="video-control video-play" type="button" aria-pressed="false">Play lesson</button>
+              <button class="video-control video-restart" type="button">Restart</button>
+              <span class="video-duration">~20 sec</span>
+            </div>
+          </article>
+        </div>
+        <h3>Install from a source checkout</h3>
+        <p>Open a terminal in the project folder. On Windows, create a virtual environment and activate it before installing:</p>
+        <div class="codebox">
+          <div class="codebox-head"><span>Windows · PowerShell</span><button class="copy-btn" type="button">Copy</button></div>
+          <pre><code>py -3 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install .
+earth --help</code></pre>
+        </div>
+        <p>On macOS or Linux, the equivalent setup is:</p>
+        <div class="codebox">
+          <div class="codebox-head"><span>macOS · Linux · shell</span><button class="copy-btn" type="button">Copy</button></div>
+          <pre><code>python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install .
+earth --help</code></pre>
+        </div>
+        <p>To install optional integration groups, use <code>python -m pip install ".[web,data,security]"</code>. These extra groups are not needed for core language execution. When the <code>earth</code> command is not on PATH, run <code>python backend.py &lt;command&gt;</code> from the checkout.</p>
+        <h3>Run a source file</h3>
+        <p>Save a program with one of Earth’s supported extensions. The runtime accepts <code>.sl</code>, <code>.et</code>, <code>.eh</code> (compatibility), and <code>.eth</code>.</p>
+        <div class="codebox">
+          <div class="codebox-head"><span>Terminal</span><button class="copy-btn" type="button">Copy</button></div>
+          <pre><code>earth hello.et
+earth check hello.et</code></pre>
+        </div>
+        <div class="callout"><strong>Standalone Windows executable:</strong> <code>earth.exe</code> is a Windows x64 build. On macOS and Linux, install the cross-platform Python package instead. The executable does not bundle other operating-system shells or third-party language toolchains.</div>
+      </section>
+
+      <section class="lesson" id="first-program" data-search="first program hello world print output arguments">
+        <p class="lesson-kicker">02 · First steps</p>
+        <h2>Your first Earth program</h2>
+        <p>Earth uses familiar expressions and indentation. The <code>print()</code> function writes values to the terminal; commas let it display multiple values with spaces between them.</p>
+        <div class="codebox">
+          <div class="codebox-head"><span>hello.et</span><button class="copy-btn" type="button">Copy</button></div>
+          <pre><code>print("Hello, Earth!")
+
+name = "Ada"
+print("Welcome,", name)</code></pre>
+          <div class="output"><span class="output-label">Output</span>Hello, Earth!
+Welcome, Ada</div>
+        </div>
+        <p>Save the text as <code>hello.et</code>, then execute <code>earth hello.et</code>. Earth reads the source, translates Earth-specific syntax into Python, checks the translated program, and runs it using the configured Python runtime.</p>
+        <h3>Read the program line by line</h3>
+        <ol>
+          <li><code>print("Hello, Earth!")</code> calls a function with a string argument.</li>
+          <li><code>name = "Ada"</code> binds a name to a value. The name can be used in later expressions.</li>
+          <li><code>print("Welcome,", name)</code> passes two arguments to <code>print</code>.</li>
+        </ol>
+      </section>
+
+      <section class="lesson" id="code-lab" data-search="code lab editor download source file local run earth file">
+        <p class="lesson-kicker">Practice · Local code lab</p>
+        <h2>Write code, then run it locally</h2>
+        <p>This documentation is a static website; it does not execute programs in the browser. Edit the sample below, copy it or download it as an <code>.et</code> file, then run it with the Earth runtime installed on your computer.</p>
+        <div class="lab">
+          <div class="lab-heading"><strong>Earth source editor</strong><p>Changes stay in this browser tab until you copy or download them.</p></div>
+          <label for="earth-editor" class="skip-link">Earth source code editor</label>
+          <textarea id="earth-editor" spellcheck="false" aria-label="Earth source code editor">define greet(name):
+    print("Hello,", name)
+
+greet("Earth learner")</textarea>
+          <div class="lab-actions">
+            <button class="button" id="copy-lab" type="button">Copy source</button>
+            <button class="button secondary" id="download-lab" type="button">Download hello.et</button>
+            <span class="status" id="lab-status" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+        <p>From the folder where you saved the file, run <code>earth hello.et</code>. Use <code>earth check hello.et</code> to check syntax without running the script.</p>
+      </section>
+
+      <section class="lesson" id="syntax" data-search="syntax indentation whitespace semicolon comments hash slash floor division blocks formatting">
+        <p class="lesson-kicker">03 · Language fundamentals</p>
+        <h2 id="fundamentals">Syntax, indentation and comments</h2>
+        <p>Earth is intentionally close to Python syntax. Blocks use a colon followed by indented statements; indentation is meaningful and should be consistent throughout a file. Four spaces per indentation level is a common convention.</p>
+        <h3>Statements and optional semicolons</h3>
+        <p>Write one statement per line. Earth also accepts an optional trailing semicolon, including inside functions and control-flow blocks. Semicolons separate statements in the transpiler, so prefer one statement per line for readability.</p>
+        <div class="codebox">
+          <div class="codebox-head"><span>Indentation and statement endings</span><button class="copy-btn" type="button">Copy</button></div>
+          <pre><code>score = 7
+bonus = 3;
+total = score + bonus
+
+if total &gt; 8:
+    print("Nice work")
+    print("Total:", total)</code></pre>
+        </div>
+        <h3>Comments and the slash characters</h3>
+        <p>Use <code>#</code> for comments. Full-line <code>//</code> comments are supported for older Earth source. Inside expressions, <code>//</code> means floor division; it is not an inline-comment marker.</p>
+        <div class="codebox">
+          <div class="codebox-head"><span>Comments and floor division</span><button class="copy-btn" type="button">Copy</button></div>
+          <pre><code># This is a comment
+// This full-line comment is also supported
+pages = 17 // 5
+print(pages)  # 3</code></pre>
+          <div class="output"><span class="output-label">Output</span>3</div>
+        </div>
+        <div class="callout warn"><strong>Keep <code>//</code> comments at the beginning of a line.</strong> When it appears after an expression, it is parsed as the floor-division operator.</div>
+      </section>
+
+      <section class="lesson" id="values" data-search="variables names assignment data types integer float string boolean true false none list dictionary tuple set casting">
+        <p class="lesson-kicker">04 · Names and values</p>
+        <h2>Variables and data types</h2>
+        <p>A variable name refers to a value. Assign with <code>=</code>; update an existing binding with augmented assignment such as <code>+=</code>. Earth is dynamically typed: a name is not declared with a static type and may be rebound to a value of another type.</p>
+        <div class="codebox">
+          <div class="codebox-head"><span>Names and reassignment</span><button class="copy-btn" type="button">Copy</button></div>
+          <pre><code>count = 4
+count += 1
+label = "items"
+available = True
+missing_value = None
+print(count, label, available)</code></pre>
+        </div>
+        <h3>Common built-in value types</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Kind</th><th>Examples</th><th>What it represents</th></tr></thead>
+            <tbody>
+              <tr><td>Integer</td><td><code>0</code>, <code>-12</code></td><td>Whole-number values</td></tr>
+              <tr><td>Float</td><td><code>3.14</code>, <code>1e-3</code></td><td>Approximate real-number values</td></tr>
+              <tr><td>String</td><td><code>"Earth"</code>, <code>'hello'</code></td><td>Text; either quote style is commonly used</td></tr>
+              <tr><td>Boolean</td><td><code>True</code>, <code>False</code></td><td>Truth values used in conditions</td></tr>
+              <tr><td>None</td><td><code>None</code></td><td>The absence of a value</td></tr>
+              <tr><td>List</td><td><code>[2, 4, 6]</code></td><td>Ordered, mutable collection</td></tr>
+              <tr><td>Tuple</td><td><code>(2, 4)</code></td><td>Ordered, immutable collection</td></tr>
+              <tr><td>Dictionary</td><td><code>{"name": "Ada"}</code></td><td>Key-to-value mapping</td></tr>
+              <tr><td>Set</td><td><code>{"red", "blue"}</code></td><td>Collection of distinct values</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Use conversion functions such as <code>int()</code>, <code>float()</code>, <code>str()</code>, and <code>bool()</code> when you need an explicit conversion. A conversion can fail—for example, <code>int("tree")</code> raises a <code>ValueError</code>.</p>
+        <div class="codebox">
+          <div class="codebox-head"><span>Conversion</span><button class="copy-btn" type="button">Copy</button></div>
+          <pre><code>raw_age = "28"
+age = int(raw_age)
+next_year = age + 1
+print("Next year:", next_year)</code></pre>
+          <div class="output"><span class="output-label">Output</span>Next year: 29</div>
+        </div>
+        <h3>Names and assignment details</h3>
+        <ul>
+          <li>Use descriptive names such as <code>total_price</code> and <code>is_ready</code>.</li>
+          <li>Names are case-sensitive: <code>score</code> and <code>Score</code> are different names.</li>
+          <li>Multiple assignment and unpacking follow Python semantics: <code>x, y = 3, 8</code>.</li>
+          <li>Assignment binds a name; assigning a list to another name does not automatically make a copy.</li>
         </ul>
-    </header>
+      </section>
 
-    <div class="layout">
+      <section class="lesson" id="operators" data-search="operators arithmetic comparison logical boolean membership identity precedence exponent modulo floor division">
+        <p class="lesson-kicker">05 · Expressions</p>
+        <h2>Operators and expressions</h2>
+        <p>Operators combine values into expressions. Earth follows Python-like operator behavior because Earth source is translated to Python.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Category</th><th>Operators</th><th>Example</th></tr></thead>
+            <tbody>
+              <tr><td>Arithmetic</td><td><code>+ - * / // % **</code></td><td><code>2 ** 3</code> → <code>8</code></td></tr>
+              <tr><td>Comparison</td><td><code>== != &lt; &lt;= &gt; &gt;=</code></td><td><code>age &gt;= 18</code></td></tr>
+              <tr><td>Logical</td><td><code>and or not</code></td><td><code>ready and not paused</code></td></tr>
+              <tr><td>Membership</td><td><code>in</code>, <code>not in</code></td><td><code>"e" in "Earth"</code></td></tr>
+              <tr><td>Identity</td><td><code>is</code>, <code>is not</code></td><td><code>value is None</code></td></tr>
+              <tr><td>Assignment</td><td><code>= += -= *= /=</code></td><td><code>total += 2</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><code>/</code> performs true division, <code>//</code> floors the quotient, <code>%</code> gives a remainder, and <code>**</code> raises a value to a power. Parentheses make intended grouping explicit.</p>
+        <div class="codebox">
+          <div class="codebox-head"><span>Arithmetic and comparisons</span><button class="copy-btn" type="button">Copy</button></div>
+          <pre><code>subtotal = 19.50
+tax_rate = 0.1
+total = subtotal * (1 + tax_rate)
+whole_groups = 17 // 5
+remainder = 17 % 5
+print(total, whole_groups, remainder)
+print(whole_groups == 3 and remainder == 2)</code></pre>
+          <div class="output"><span class="output-label">Output</span>21.45 3 2
+True</div>
+        </div>
+        <div class="callout"><strong>Use <code>is</code> for identity, not general equality.</strong> The idiomatic absence check is <code>value is None</code>; compare ordinary values using <code>==</code>.</div>
+      </section>
 
-        <!-- Left Navigation Sidebar -->
-        <aside class="sidebar" id="sidebarNav">
-            <div class="sidebar-section-title">Getting Started</div>
-            <a href="#intro" class="nav-item active">What is Earth? <span class="tag">Overview</span></a>
-            <a href="#installation" class="nav-item">Install earth.exe <span class="tag">&#9733; Binary</span></a>
-            <a href="#quickstart" class="nav-item">Quickstart Guide</a>
-            <a href="#architecture" class="nav-item">Compiler Architecture</a>
+      <section class="lesson" id="control-flow" data-search="control flow if elif else while for range break continue loop else condition truth">
+        <p class="lesson-kicker">06 · Decisions and repetition</p>
+        <h2>Conditions and loops</h2>
+        <h3>Choose a path with <code>if</code></h3>
+        <p>Use <code>if</code> for the first condition, optional <code>elif</code> branches for alternatives, and <code>else</code> for the remaining case. The indented block under each clause runs when its condition is selected.</p>
+        <div class="codebox">
+          <div class="codebox-head"><span>Conditional branches</span><button class="copy-btn" type="button">Copy</button></div>
+          <pre><code>temperature = 18
+if temperature &gt;= 25:
+    message = "Warm"
+elif temperature &gt;= 10:
+    message = "Mild"
+else:
+    message = "Cold"
+print(message)</code></pre>
+          <div class="output"><span class="output-label">Output</span>Mild</div>
+        </div>
+        <h3>Repeat with <code>for</code> and <code>while</code></h3>
+        <p>A <code>for</code> loop visits each item in an iterable. <code>range(stop)</code> creates a sequence of integers starting at zero and stopping before <code>stop</code>. A <code>while</code> loop repeats while its condition remains true.</p>
+        <div class="codebox">
+          <div class="codebox-head"><span>Iteration and loop control</span><button class="copy-btn" type="button">Copy</button></div>
+          <pre><code>for number in range(1, 4):
+    print(number)
 
-            <div class="sidebar-section-title">Language Fundamentals</div>
-            <a href="#syntax" class="nav-item">Syntax & Semicolons</a>
-            <a href="#variables" class="nav-item">Variables & Typing</a>
-            <a href="#datatypes" class="nav-item">Data Types & Casting</a>
-            <a href="#operators" class="nav-item">Operators & Precedence</a>
-            <a href="#controlflow" class="nav-item">Control Flow (if/while/for)</a>
-            <a href="#functions" class="nav-item">Functions (define/def)</a>
+remaining = 3
+while remaining &gt; 0:
+    print("Remaining:", remaining)
+    remaining -= 1</code></pre>
+          <div class="output"><span class="output-label">Output</span>1
+2
+3
+Remaining: 3
+Remaining: 2
+Remaining: 1</div>
+        </div>
+        <ul>
+          <li><code>break</code> exits the nearest loop immediately.</li>
+          <li><code>continue</code> skips to the next iteration.</li>
+          <li><code>pass</code> is a no-operation placeholder for a block you will fill in later.</li>
+          <li>Python-style loop <code>else</code> clauses are supported: they run when a loop completes without a <code>break</code>.</li>
+        </ul>
+        <div class="codebox">
+          <div class="codebox-head"><span>Loop else</span><button class="copy-btn" type="button">Copy</button></div>
+          <pre><code>for value in [2, 4, 6]:
+    if value &lt; 0:
+        print("Found a negative")
+        break
+else:
+    print("No negative values")</code></pre>
+          <div class="output"><span class="output-label">Output</span>No negative values</div>
+        </div>
+      </section>
 
-            <div class="sidebar-section-title">Object-Oriented Programming</div>
-            <a href="#classes" class="nav-item">Classes & Objects</a>
-            <a href="#inheritance" class="nav-item">5 Forms of Inheritance</a>
-            <a href="#polymorphism" class="nav-item">Polymorphism & Duck Typing</a>
+      <section class="lesson" id="functions" data-search="functions define def parameters arguments return defaults keyword args lambda scope recursion">
+        <p class="lesson-kicker">07 · Reusable logic</p>
+        <h2>Functions: define, call and return</h2>
+        <p>Define a function with Earth’s <code>define</code> keyword, a name, parentheses, and a colon. The indented body executes when the function is called. Earth also accepts Python’s <code>def</code> spelling.</p>
+        <div class="codebox">
+          <div class="codebox-head"><span>Parameters and return values</span><button class="copy-btn" type="button">Copy</button></div>
+          <pre><code>define rectangle_area(width, height):
+    area = width * height
+    return area
 
-            <div class="sidebar-section-title">Data Structures & DSA</div>
-            <a href="#stacks-queues" class="nav-item">Stacks, Queues & Deques</a>
-            <a href="#sorting" class="nav-item">Sorting Algorithms</a>
-            <a href="#searching" class="nav-item">Searching Algorithms</a>
-            <a href="#trees-graphs" class="nav-item">Trees, Heaps & Graphs</a>
-            <a href="#dp" class="nav-item">Dynamic Programming</a>
-            <a href="#crypto" class="nav-item">Security & Cryptography</a>
+result = rectangle_area(5, 3)
+print(result)</code></pre>
+          <div class="output"><span class="output-label">Output</span>15</div>
+        </div>
+        <h3>Arguments, defaults and returns</h3>
+        <ul>
+          <li><strong>Parameters</strong> are names in the definition; <strong>arguments</strong> are the values supplied when calling.</li>
+          <li>Positional arguments match parameters by order. Keyword arguments name a parameter, for example <code>greet(name="Sam")</code>.</li>
+          <li>A default value makes an argument optional: <code>define greet(name="friend"):</code>.</li>
+          <li><code>return</code> sends a result to the caller and ends that function call. A function without a return value produces <code>None</code>.</li>
+          <li>Earth supports Python-style <code>*args</code> and <code>**kwargs</code> for collecting extra positional and keyword arguments.</li>
+        </ul>
+        <div class="codebox">
+          <div class="codebox-head"><span>Default and keyword arguments</span><button class="copy-btn" type="button">Copy</button></div>
+          <pre><code>define greet(name, greeting="Hello"):
+    return greeting + ", " + name + "!"
 
-            <div class="sidebar-section-title">Ecosystem & Standard Library</div>
-            <a href="#packages" class="nav-item">SL_Packages (253 Modules)</a>
-            <a href="#fullstack" class="nav-item">Web & REST Backend (.et)</a>
-            <a href="#interop" class="nav-item">Multi-Language Bridges</a>
-            <a href="#cli" class="nav-item">Master CLI & epip</a>
-            <a href="#playground" class="nav-item">Online Playground</a>
-        </aside>
+print(greet("Kai"))
+print(greet(name="Mina", greeting="Welcome"))</code></pre>
+          <div class="output"><span class="output-label">Output</span>Hello, Kai!
+Welcome, Mina!</div>
+        </div>
+        <h3>Scope, recursion and small functions</h3>
+        <p>Parameters and names assigned inside a function are local to that function unless Python scope rules specify otherwise. A function can call itself; this is recursion. A recursive function needs a base case that stops further calls.</p>
+        <div class="codebox">
+          <div class="codebox-head"><span>Recursion</span><button class="copy-btn" type="button">Copy</button></div>
+          <pre><code>define factorial(n):
+    if n &lt; 2:
+        return 1
+    return n * factorial(n - 1)
 
-        <!-- Main Documentation Content -->
-        <main class="content">
+print(factorial(5))</code></pre>
+          <div class="output"><span class="output-label">Output</span>120</div>
+        </div>
+        <p>Python-style <code>lambda</code> expressions create small anonymous functions. Use a named <code>define</code> for multi-step logic or behavior that deserves a descriptive name.</p>
+        <div class="codebox">
+          <div class="codebox-head"><span>Lambda expression</span><button class="copy-btn" type="button">Copy</button></div>
+          <pre><code>double = lambda value: value * 2
+print(double(6))</code></pre>
+          <div class="output"><span class="output-label">Output</span>12</div>
+        </div>
+      </section>
 
-            <!-- Breadcrumbs -->
-            <div class="breadcrumbs">
-                <a href="#intro">Earth Language</a> &rsaquo; <span>Official Documentation</span> &rsaquo; <span id="currentBreadcrumb">Introduction & Overview</span>
-            </div>
+      <section class="lesson" id="collections" data-search="collections list tuple dictionary dict set strings index slice comprehension iterable">
+        <p class="lesson-kicker">08 · Working with data</p>
+        <h2>Strings, lists, tuples, dictionaries and sets</h2>
+        <h3>Strings</h3>
+        <p>Strings are ordered text. Indexing starts at zero; a negative index counts from the end. Slicing uses a start-inclusive, stop-exclusive range. Strings are immutable, so string operations produce new strings rather than changing a character in place.</p>
+        <div class="codebox">
+          <div class="codebox-head"><span>Index and slice</span><button class="copy-btn" type="button">Copy</button></div>
+          <pre><code>language = "Earth"
+print(language[0])
+print(language[-1])
+print(language[1:4])</code></pre>
+          <div class="output"><span class="output-label">Output</span>E
+h
+art</div>
+        </div>
+        <h3>Lists and tuples</h3>
+        <p>A list is ordered and mutable. Use <code>append()</code> to add one item, <code>extend()</code> to add items from an iterable, and <code>pop()</code> to remove and return an item. A tuple is ordered but immutable.</p>
+        <div class="codebox">
+          <div class="codebox-head"><span>List mutation and tuple unpacking</span><button class="copy-btn" type="button">Copy</button></div>
+          <pre><code>colors = ["green", "blue"]
+colors.append("gold")
+first, second = ("north", "south")
+print(colors)
+print(first, second)</code></pre>
+          <div class="output"><span class="output-label">Output</span>['green', 'blue', 'gold']
+north south</div>
+        </div>
+        <h3>Dictionaries and sets</h3>
+        <p>A dictionary maps unique keys to values. Use square brackets to read or assign a known key, or <code>get()</code> to supply a fallback when a key may be absent. A set contains distinct values and supports membership checks.</p>
+        <div class="codebox">
+          <div class="codebox-head"><span>Mappings and unique values</span><button class="copy-btn" type="button">Copy</button></div>
+          <pre><code>person = {"name": "Ari", "level": 2}
+person["level"] += 1
+print(person.get("name", "unknown"))
+print(person["level"])
 
-            <h1 class="article-title" id="intro">The Earth Programming Language</h1>
+unique_scores = {4, 4, 7}
+print(4 in unique_scores)</code></pre>
+          <div class="output"><span class="output-label">Output</span>Ari
+3
+True</div>
+        </div>
+        <h3>Comprehensions</h3>
+        <p>List comprehensions express a transformation or filter in a compact form. For larger or more complex work, a regular loop can be easier to read.</p>
+        <div class="codebox">
+          <div class="codebox-head"><span>Transform and filter a sequence</span><button class="copy-btn" type="button">Copy</button></div>
+          <pre><code>squares = [number * number for number in range(1, 6)]
+even_squares = [square for square in squares if square % 2 == 0]
+print(even_squares)</code></pre>
+          <div class="output"><span class="output-label">Output</span>[4, 16]</div>
+        </div>
+      </section>
 
-            <div class="article-meta">
-                <span class="meta-pill">Global Compiler</span>
-                <span>Version: 1.0.0</span>
-                <span>Extensions: .sl, .et, .eh, .eth</span>
-                <span>Zero External Dependencies</span>
-            </div>
+      <section class="lesson" id="errors" data-search="errors exceptions try except finally raise valueerror typeerror debugging diagnostics check syntax">
+        <p class="lesson-kicker">09 · Reliability</p>
+        <h2>Errors and exception handling</h2>
+        <p>When an operation fails, Python raises an exception. Earth reports uncaught syntax and runtime errors rather than treating a failed program as successful. Use <code>try</code> and a matching <code>except</code> when you can handle a specific failure meaningfully.</p>
+        <div class="codebox">
+          <div class="codebox-head"><span>Catch an expected conversion error</span><button class="copy-btn" type="button">Copy</button></div>
+          <pre><code>text = "not a number"
+try:
+    quantity = int(text)
+except ValueError as error:
+    print("Please enter a whole number:", error)
 
-            <!-- Download Hero Card -->
-            <div class="download-hero-card" id="installation">
-                <div>
-                    <h3>Install Standalone Earth Executable (earth.exe)</h3>
-                    <p>
-                        A complete single-binary compiler, AST transpiler, multi-threaded backend server, package manager (epip), and standard library suite that installs globally on any PC or OS with zero external dependencies.
-                    </p>
-                </div>
-                <!-- Direct link to earth.exe in repo root for GitHub hosting -->
-                <a href="./earth.exe" download="earth.exe" class="btn-download-main">
-                    &#128229; Download earth.exe (v1.0.0)
-                </a>
-            </div>
+print("The program continues")</code></pre>
+          <div class="output"><span class="output-label">Example output</span>Please enter a whole number: invalid literal for int() with base 10: 'not a number'
+The program continues</div>
+        </div>
+        <ul>
+          <li><code>try</code> wraps statements that may raise an exception.</li>
+          <li><code>except ValueError as error</code> handles that exception type and binds the exception to <code>error</code>.</li>
+          <li>Use more than one <code>except</code> when different errors need different handling.</li>
+          <li><code>finally</code> runs whether an exception occurred or not; use it for cleanup that must happen.</li>
+          <li><code>raise</code> signals an error when a function cannot proceed normally.</li>
+        </ul>
+        <div class="codebox">
+          <div class="codebox-head"><span>Raise a descriptive error</span><button class="copy-btn" type="button">Copy</button></div>
+          <pre><code>define set_age(age):
+    if age &lt; 0:
+        raise ValueError("age cannot be negative")
+    return age</code></pre>
+        </div>
+        <p>For syntax diagnostics without execution, run <code>earth check file.et</code>. Read the reported source location and fix the first relevant error; later parser errors can be consequences of an earlier typo or indentation problem.</p>
+      </section>
 
-            <h2 class="section-heading">1. System Installation & Global PATH Setup</h2>
-            <p>
-                The Earth Language executable provides an intelligent self-installer. Once downloaded, you can place <code>earth.exe</code> anywhere on your system or run the automatic installer:
-            </p>
+      <section class="lesson" id="classes" data-search="object oriented programming class object instance self init inheritance method constructor super polymorphism">
+        <p class="lesson-kicker">10 · Object-oriented programming</p>
+        <h2>Classes, objects and inheritance</h2>
+        <p>A class describes a kind of object. Calling the class creates an instance. Methods are functions defined in the class body; instance methods receive the instance as their first parameter, conventionally named <code>self</code>.</p>
+        <div class="codebox">
+          <div class="codebox-head"><span>Class, initializer and instance method</span><button class="copy-btn" type="button">Copy</button></div>
+          <pre><code>class Counter:
+    define __init__(self, start=0):
+        self.value = start
 
-            <div class="code-container">
-                <div class="code-header">
-                    <span class="code-lang">PowerShell / Terminal</span>
-                    <div class="code-actions">
-                        <button class="btn-action" onclick="copyCode(this)">Copy</button>
-                    </div>
-                </div>
-                <pre class="code-block"><code># Option A: One-line automatic download & installation via PowerShell
-Invoke-WebRequest -Uri "https://raw.githubusercontent.com/USER/Earth/main/earth.exe" -OutFile "earth.exe"
-.\earth.exe install
+    define increment(self):
+        self.value += 1
+        return self.value
 
-# Option B: Run the self-installer from the folder
-.\earth.exe install</code></pre>
-                <div class="output-container">
-                    <div class="output-label">Installer Output</div>
-                    <code>========================================================<br>
- Earth Programming Language - Universal System Installer<br>
-========================================================<br>
-[+] Installed standalone binary to: C:\Users\Admin\AppData\Local\EarthLang\earth.exe<br>
-[+] Prioritized 'EarthLang' at the beginning of User PATH<br>
-[+] Configured file associations: .sl, .et, .eh, .eth -> EarthScript<br>
-[+] Earth Language Installation Complete! You can now run 'earth' from any terminal!</code>
-                </div>
-            </div>
-
-            <h2 class="section-heading" id="quickstart">2. Quickstart & Hello World</h2>
-            <p>
-                Earth programs use file extensions <code>.sl</code>, <code>.et</code>, <code>.eh</code>, or <code>.eth</code>. The syntax is clean, combining Pythonic readability with explicit semicolons <code>;</code> and the <code>define</code> keyword for functions and classes.
-            </p>
-
-            <div class="code-container">
-                <div class="code-header">
-                    <span class="code-lang">Earth (.sl / .et)</span>
-                    <div class="code-actions">
-                        <button class="btn-action" onclick="copyCode(this)">Copy</button>
-                    </div>
-                </div>
-                <pre class="code-block"><code>print("Welcome to Earth");
-
-name = "Developer";
-print("Hello", name);
-
-define greet(user):
-    print("Welcome to Earth, " + user + "!");
-    return True;
-
-greet(name);</code></pre>
-                <div class="output-container">
-                    <div class="output-label">Command Output</div>
-                    <code>$ earth hello.sl<br>
-Welcome to Earth<br>
-Hello Developer<br>
-Welcome to Earth, Developer!</code>
-                </div>
-            </div>
-
-            <h2 class="section-heading" id="syntax">3. Syntax & Fundamentals</h2>
-            <p>
-                Earth introduces key language innovations designed for high reliability, fault tolerance, and multi-paradigm compatibility:
-            </p>
-            <ul>
-                <li><strong>Function Definitions:</strong> Declared using <code>define fname(args):</code> or <code>def fname(args):</code>.</li>
-                <li><strong>Line Terminations:</strong> Semicolons <code>;</code> terminate statements cleanly across all blocks.</li>
-                <li><strong>Comments:</strong> Both single-line C-style <code>// comment</code> and Python-style <code># comment</code> are fully supported.</li>
-                <li><strong>Control Flow:</strong> Standard constructs <code>if</code>, <code>elif</code>, <code>else</code>, <code>while</code>, <code>for</code>, and loop <code>else</code>.</li>
-                <li><strong>AST Fault Tolerance:</strong> Isolated runtime exceptions inside standalone blocks are caught gracefully without terminating background server processes.</li>
-            </ul>
-
-            <h2 class="section-heading" id="inheritance">4. Object-Oriented Programming & The 5 Inheritance Paradigms</h2>
-            <p>
-                Earth features comprehensive object-oriented capabilities supporting all 5 classical inheritance hierarchies:
-            </p>
-
-            <div class="code-container">
-                <div class="code-header">
-                    <span class="code-lang">Earth (.sl)</span>
-                    <div class="code-actions">
-                        <button class="btn-action" onclick="copyCode(this)">Copy</button>
-                    </div>
-                </div>
-                <pre class="code-block"><code>// 1. Single Inheritance
-class Animal:
-    define speak(self): return "Generic Sound";
+counter = Counter(4)
+print(counter.increment())</code></pre>
+          <div class="output"><span class="output-label">Output</span>5</div>
+        </div>
+        <p><code>__init__</code> initializes an instance after it is created. Attributes assigned through <code>self</code> belong to that instance. Methods can read and update those attributes, or return computed results.</p>
+        <h3>Inheritance and method overriding</h3>
+        <p>Put one or more base classes in parentheses after a class name. A subclass can reuse inherited behavior, add methods, or override a method. Earth follows the host Python runtime’s class and method-resolution behavior; it does not introduce a separate inheritance engine.</p>
+        <div class="codebox">
+          <div class="codebox-head"><span>Subclass and override</span><button class="copy-btn" type="button">Copy</button></div>
+          <pre><code>class Animal:
+    define speak(self):
+        return "Some sound"
 
 class Dog(Animal):
-    define speak(self): return "Woof!";
+    define speak(self):
+        return "Woof"
 
-// 2. Multiple Inheritance
-class Engine:
-    define power(self): return "V8 450HP";
+pet = Dog()
+print(pet.speak())</code></pre>
+          <div class="output"><span class="output-label">Output</span>Woof</div>
+        </div>
+        <p>Multiple inheritance can be expressed using multiple base classes, just as in Python. Use it deliberately: composition—putting one object inside another—often communicates relationships more simply.</p>
+      </section>
 
-class Electronics:
-    define os(self): return "EarthOS 1.0";
+      <section class="lesson" id="modules" data-search="modules imports import from as package relative import source path project directory namespace">
+        <p class="lesson-kicker">11 · Organizing code</p>
+        <h2>Modules and imports</h2>
+        <p>A module is a source file whose functions, classes and values can be reused by another file. Earth supports familiar <code>import</code> and <code>from … import …</code> forms for Earth modules and available Python modules.</p>
+        <div class="codebox">
+          <div class="codebox-head"><span>Project files</span></div>
+          <pre><code>my-project/
+  main.et
+  helpers.et</code></pre>
+        </div>
+        <div class="codebox">
+          <div class="codebox-head"><span>helpers.et</span><button class="copy-btn" type="button">Copy</button></div>
+          <pre><code>define welcome(name):
+    return "Welcome, " + name</code></pre>
+        </div>
+        <div class="codebox">
+          <div class="codebox-head"><span>main.et</span><button class="copy-btn" type="button">Copy</button></div>
+          <pre><code>from helpers import welcome
+print(welcome("Rin"))</code></pre>
+          <div class="output"><span class="output-label">Output</span>Welcome, Rin</div>
+        </div>
+        <p>Earth resolves modules from the script’s project, a project-level <code>SL_Packages</code> folder, and the installed Earth package library. Project roots can be discovered from configuration files, common language manifests, or a conventional <code>src/</code> layout. Package directories can use <code>__init__.et</code>; namespace-style directories without an initializer are also supported.</p>
+        <h3>Import one module or selected names</h3>
+        <div class="inline-list"><code>import helpers</code><code>import helpers as tools</code><code>from helpers import welcome</code></div>
+        <p>For a bundled module represented by a dotted filename, such as <code>Crypto.Cipher.AES.sl</code>, standard nested imports such as <code>from Crypto.Cipher.AES import init</code> are supported. Native Python modules can also be imported. A missing dependency or failed import is reported; optional third-party packages may need to be installed separately.</p>
+        <div class="callout"><strong>Keep imports explicit and errors visible.</strong> If an import cannot be resolved, verify the spelling, project location, file extension and dependency installation rather than suppressing the error.</div>
+      </section>
 
-class SmartVehicle(Engine, Electronics):
-    define info(self): return self.power() + " running " + self.os();
+      <section class="lesson" id="standard-library" data-search="standard library SL_Packages modules json math os time collections optional dependencies">
+        <p class="lesson-kicker">12 · Batteries included</p>
+        <h2>Earth’s standard-library collection</h2>
+        <p>The repository includes <code>SL_Packages</code>, a collection of Earth source modules and facades that expose functionality from Python’s standard library and selected optional packages. Use them through imports; availability and requirements depend on the specific module.</p>
+        <div class="cards">
+          <article class="info-card"><h3>Data formats</h3><p>Modules include JSON and CSV helpers for reading, writing and exchanging structured data.</p></article>
+          <article class="info-card"><h3>Core utilities</h3><p>Common facades cover paths, dates, collections, iteration, regular expressions, logging and compression.</p></article>
+          <article class="info-card"><h3>Networking &amp; web</h3><p>HTTP, URL, socket and web-framework facades are present; some require optional Python packages.</p></article>
+          <article class="info-card"><h3>Data &amp; security</h3><p>Some scientific and cryptographic facades need their corresponding optional dependencies installed.</p></article>
+        </div>
+        <div class="codebox">
+          <div class="codebox-head"><span>Use JSON from Earth</span><button class="copy-btn" type="button">Copy</button></div>
+          <pre><code>import json
 
-// 3. Multilevel Inheritance
-class GrandParent: define g(self): return "Gene-A";
-class Parent(GrandParent): define p(self): return "Gene-B";
-class Child(Parent): define c(self): return "Gene-C";
+record = {"language": "Earth", "ready": True}
+encoded = json.dumps(record)
+decoded = json.loads(encoded)
+print(decoded["language"])</code></pre>
+          <div class="output"><span class="output-label">Output</span>Earth</div>
+        </div>
+        <div class="callout warn"><strong>Not every module is dependency-free or cross-platform.</strong> A facade may require an optional Python library, and some operating-system modules are inherently platform-specific. Check the module’s requirements and install only the dependencies your project uses.</div>
+      </section>
 
-d = Dog();
-print("Dog speaks:", d.speak());
+      <section class="lesson" id="projects" data-search="projects project structure src layout package epip init install local module">
+        <p class="lesson-kicker">13 · Project structure</p>
+        <h2>Organize an Earth project</h2>
+        <p>For a small script, a single <code>.et</code> file is enough. As a program grows, split related code into modules and group reusable modules into packages. Earth supports conventional project layouts, including a <code>src/</code> directory.</p>
+        <div class="codebox">
+          <div class="codebox-head"><span>Example src layout</span></div>
+          <pre><code>my-project/
+  earth_config.json
+  src/
+    main.et
+    my_project/
+      __init__.et
+      core.et
+  tests/
+  public/</code></pre>
+        </div>
+        <p>Use <code>earth epip init my-project</code> to create a project structure. Keep the entry point small, put reusable behavior in clearly named modules, and keep tests close to the project’s conventions.</p>
+        <h3>Install a local module or package</h3>
+        <p>Local Earth source modules and package directories can be installed from a checkout. Examples from the command reference include:</p>
+        <div class="codebox">
+          <div class="codebox-head"><span>Terminal</span><button class="copy-btn" type="button">Copy</button></div>
+          <pre><code>earth epip install helpers.et
+earth epip install ./my_project
+earth epip list</code></pre>
+        </div>
+        <p>The <code>earth install &lt;package-name&gt;</code> command installs a Python backend or dependency into the active Python environment. Earth source package management is also available through <code>earth epip</code>; these commands solve different installation needs.</p>
+      </section>
 
-car = SmartVehicle();
-print("Car:", car.info());</code></pre>
-                <div class="output-container">
-                    <div class="output-label">Output</div>
-                    <code>Dog speaks: Woof!<br>Car: V8 450HP running EarthOS 1.0</code>
-                </div>
-            </div>
+      <section class="lesson" id="tools" data-search="tools command line cli earth ide vscode extension syntax check compiler ai ollama">
+        <p class="lesson-kicker">14 · Developer workflow</p>
+        <h2>CLI, editor and VS Code</h2>
+        <p>The command-line interface runs scripts, checks syntax, manages packages and provides project tools. Run <code>earth --help</code> for the current command list for your installed version.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Command</th><th>Purpose</th><th>Example</th></tr></thead>
+            <tbody>
+              <tr><td><code>earth &lt;file&gt;</code></td><td>Run a source file</td><td><code>earth main.et</code></td></tr>
+              <tr><td><code>earth run &lt;file&gt;</code></td><td>Run a file with the explicit run command</td><td><code>earth run main.et</code></td></tr>
+              <tr><td><code>earth check &lt;file&gt;</code></td><td>Check syntax without running</td><td><code>earth check main.et</code></td></tr>
+              <tr><td><code>earth install &lt;package&gt;</code></td><td>Install a Python backend or optional group</td><td><code>earth install numpy</code></td></tr>
+              <tr><td><code>earth compile &lt;file&gt;</code></td><td>Compile a source file</td><td><code>earth compile main.et</code></td></tr>
+              <tr><td><code>earth transpile &lt;file&gt;</code></td><td>Transpile Earth source</td><td><code>earth transpile main.et</code></td></tr>
+              <tr><td><code>earth recommend [dir]</code></td><td>Inspect a project and recommend toolchains</td><td><code>earth recommend .</code></td></tr>
+              <tr><td><code>earth exec &lt;program&gt; …</code></td><td>Run an installed external program</td><td><code>earth exec node worker.js</code></td></tr>
+              <tr><td><code>earth ide</code></td><td>Open the built-in editor</td><td><code>earth ide</code></td></tr>
+              <tr><td><code>earth epip list</code></td><td>List Earth packages</td><td><code>earth epip list</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>Built-in editor and VS Code support</h3>
+        <p><code>earth ide</code> opens the built-in Earth editor, which includes syntax highlighting, block indentation, syntax checking, file handling and script execution. The VS Code extension supports Earth file types, syntax highlighting, snippets, current-file completions and symbols, hover, signature help, go-to-definition and compiler-backed syntax diagnostics.</p>
+        <p>In VS Code, <strong>Earth: Run Script</strong> runs the saved file; <strong>Earth: Check Syntax</strong> checks the current buffer without running it. Set <code>earth.executable</code> when the CLI is not on PATH. Local AI suggestions use a local Ollama endpoint when configured; generated edits require confirmation. Remote AI providers are not enabled.</p>
+      </section>
 
-            <h2 class="section-heading" id="dsa">5. Data Structures & Advanced Algorithms (DSA)</h2>
-            <p>
-                The Earth Standard Library comes with an industrial DSA engine built directly into <code>backend.sl</code> and <code>backend.py</code>.
-            </p>
+      <section class="lesson" id="web-interop" data-search="web http backend bottle REST API external languages interoperability json subprocess optional web dependencies">
+        <p class="lesson-kicker">15 · Connect your programs</p>
+        <h2>Web services and language interoperability</h2>
+        <p>Earth files can use Python web frameworks when the corresponding optional dependencies are installed. The repository includes an example Earth backend using Bottle routes and JSON responses; that example is not a built-in, always-on hosted service.</p>
+        <div class="codebox">
+          <div class="codebox-head"><span>Route handler pattern</span><button class="copy-btn" type="button">Copy</button></div>
+          <pre><code>import bottle
+import json
 
-            <h3 class="subsection-heading">Sorting & Searching Complexity Analysis</h3>
-            <table class="complexity-table">
-                <thead>
-                    <tr>
-                        <th>Algorithm</th>
-                        <th>Function Name</th>
-                        <th>Best Case</th>
-                        <th>Average Case</th>
-                        <th>Worst Case</th>
-                        <th>Space Complexity</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>Quick Sort</td>
-                        <td><code>quickSort(arr)</code></td>
-                        <td>O(n log n)</td>
-                        <td>O(n log n)</td>
-                        <td>O(n&sup2;)</td>
-                        <td>O(log n)</td>
-                    </tr>
-                    <tr>
-                        <td>Merge Sort</td>
-                        <td><code>mergeSort(arr)</code></td>
-                        <td>O(n log n)</td>
-                        <td>O(n log n)</td>
-                        <td>O(n log n)</td>
-                        <td>O(n)</td>
-                    </tr>
-                    <tr>
-                        <td>Heap Sort</td>
-                        <td><code>heapSort(arr)</code></td>
-                        <td>O(n log n)</td>
-                        <td>O(n log n)</td>
-                        <td>O(n log n)</td>
-                        <td>O(1)</td>
-                    </tr>
-                    <tr>
-                        <td>Binary Search</td>
-                        <td><code>binarySearch(arr, key)</code></td>
-                        <td>O(1)</td>
-                        <td>O(log n)</td>
-                        <td>O(log n)</td>
-                        <td>O(1)</td>
-                    </tr>
-                    <tr>
-                        <td>Dijkstra Graph</td>
-                        <td><code>dijkstra(graph, start)</code></td>
-                        <td>O(V + E log V)</td>
-                        <td>O(V&sup2;)</td>
-                        <td>O(V&sup2;)</td>
-                        <td>O(V)</td>
-                    </tr>
-                </tbody>
-            </table>
+define status():
+    return json.dumps({"status": "online"})
 
-            <div class="code-container">
-                <div class="code-header">
-                    <span class="code-lang">Sorting Algorithms in Earth</span>
-                    <div class="code-actions">
-                        <button class="btn-action" onclick="copyCode(this)">Copy</button>
-                    </div>
-                </div>
-                <pre class="code-block"><code>define quickSort(a):
-    if len(a) <= 1:
-        return a;
-    pivot = a[len(a) // 2];
-    left = [x for x in a if x < pivot];
-    middle = [x for x in a if x == pivot];
-    right = [x for x in a if x > pivot];
-    return quickSort(left) + middle + quickSort(right);
+bottle.route("/api/status", "GET", callback=status)</code></pre>
+        </div>
+        <p>Install the web integrations before importing frameworks that are not in your environment. The <code>web</code> optional dependency group includes Bottle, FastAPI and Uvicorn. A server application still needs an explicit startup entry point and suitable deployment configuration.</p>
+        <h3>Call an installed toolchain</h3>
+        <p>Earth can start an external program using an argument list. For JSON exchange, a worker reads one JSON value from standard input and writes one JSON value to standard output. The target language runtime must already be installed.</p>
+        <div class="codebox">
+          <div class="codebox-head"><span>Process and JSON bridge</span><button class="copy-btn" type="button">Copy</button></div>
+          <pre><code>result = earthRunExternal(["node", "worker.js"], cwd=".")
+reply = earthCallExternalJSON(
+    ["python", "worker.py"],
+    {"action": "analyze"}
+)</code></pre>
+        </div>
+        <p>The JSON bridge reports a non-zero process exit or invalid JSON as an error. For another language to call the Earth module interface, see the CLI’s <code>earth modules list</code> and <code>earth modules call --json-stdin</code> commands.</p>
+      </section>
 
-data = [42, 17, 89, 5, 23, 64, 11];
-sorted_data = quickSort(data);
-print("Sorted Array:", sorted_data);</code></pre>
-                <div class="output-container">
-                    <div class="output-label">Output</div>
-                    <code>Sorted Array: [5, 11, 17, 23, 42, 64, 89]</code>
-                </div>
-            </div>
+      <section class="lesson" id="algorithms" data-search="algorithms practice data structures sorting searching graph math script examples">
+        <p class="lesson-kicker">16 · Learn by solving</p>
+        <h2>Algorithms and practice</h2>
+        <p>Earth’s syntax supports the loops, functions, lists and dictionaries used to implement common algorithms. Start with a clear, correct version; then measure it before optimizing. The repository also contains algorithm examples in its Earth source files.</p>
+        <h3>Linear search</h3>
+        <p>Linear search checks values in order. It works with unsorted data and takes up to <em>n</em> comparisons for a list of length <em>n</em>.</p>
+        <div class="codebox">
+          <div class="codebox-head"><span>Return the matching index, or -1</span><button class="copy-btn" type="button">Copy</button></div>
+          <pre><code>define linear_search(values, target):
+    for index in range(len(values)):
+        if values[index] == target:
+            return index
+    return -1
 
-            <h2 class="section-heading" id="packages">6. Standard Library & Resilient Packages (`SL_Packages`)</h2>
-            <p>
-                Earth comes equipped with <strong>253 Standard Library Packages</strong> located in <code>SL_Packages/</code>. Every single package is protected by Earth's <strong>Caller-Aware Smart Import Engine</strong> and <strong>Resilient Stub Architecture</strong>, guaranteeing 100% crash-free imports on any operating system (Windows, Linux, macOS).
-            </p>
+print(linear_search([8, 3, 5, 1], 5))</code></pre>
+          <div class="output"><span class="output-label">Output</span>2</div>
+        </div>
+        <h3>Binary search</h3>
+        <p>Binary search repeatedly halves the remaining search interval. Its input must already be sorted. This iterative version takes O(log n) comparisons and avoids recursive call depth.</p>
+        <div class="codebox">
+          <div class="codebox-head"><span>Search an ascending list</span><button class="copy-btn" type="button">Copy</button></div>
+          <pre><code>define binary_search(values, target):
+    low = 0
+    high = len(values) - 1
+    while low &lt;= high:
+        middle = (low + high) // 2
+        if values[middle] == target:
+            return middle
+        elif values[middle] &lt; target:
+            low = middle + 1
+        else:
+            high = middle - 1
+    return -1
 
-            <div class="code-container">
-                <div class="code-header">
-                    <span class="code-lang">Earth Package Import System</span>
-                    <div class="code-actions">
-                        <button class="btn-action" onclick="copyCode(this)">Copy</button>
-                    </div>
-                </div>
-                <pre class="code-block"><code>import json;
-import math;
-import time;
-import sqlite3;
-import bottle;
-import numpy;
+print(binary_search([1, 3, 5, 8, 12], 8))</code></pre>
+          <div class="output"><span class="output-label">Output</span>3</div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Idea</th><th>Typical time</th><th>Important condition</th></tr></thead>
+            <tbody>
+              <tr><td>Linear search</td><td>O(n)</td><td>Works on unsorted input</td></tr>
+              <tr><td>Binary search</td><td>O(log n)</td><td>Input must be sorted</td></tr>
+              <tr><td>Merge sort</td><td>O(n log n)</td><td>Uses additional memory for merging</td></tr>
+              <tr><td>Nested-loop comparison</td><td>Often O(n²)</td><td>Can be appropriate for small inputs</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Try changing the target, adding duplicate values, and testing an empty list. Edge cases make algorithms more reliable and reveal which assumptions your code makes.</p>
+      </section>
 
-// Standard library modules seamlessly expose both native speed & fault resilience
-timestamp = time.time();
-payload = {"language": "Earth", "version": "1.0.0", "timestamp": timestamp};
-encoded = json.dumps(payload);
-print("Serialized JSON:", encoded);</code></pre>
-            </div>
+      <section class="lesson" id="reference" data-search="quick reference keywords syntax operators literals extensions reference">
+        <p class="lesson-kicker">Reference · At a glance</p>
+        <h2>Earth quick reference</h2>
+        <h3>Core syntax patterns</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Task</th><th>Pattern</th></tr></thead>
+            <tbody>
+              <tr><td>Assign a value</td><td><code>answer = 42</code></td></tr>
+              <tr><td>Define a function</td><td><code>define name(parameters):</code></td></tr>
+              <tr><td>Define a class</td><td><code>class Name(Base):</code></td></tr>
+              <tr><td>Branch</td><td><code>if condition:</code> · <code>elif condition:</code> · <code>else:</code></td></tr>
+              <tr><td>Iterate</td><td><code>for item in items:</code></td></tr>
+              <tr><td>Repeat while true</td><td><code>while condition:</code></td></tr>
+              <tr><td>Return a result</td><td><code>return value</code></td></tr>
+              <tr><td>Import a module</td><td><code>import module</code> · <code>from module import name</code></td></tr>
+              <tr><td>Handle an error</td><td><code>try:</code> · <code>except ErrorType as error:</code></td></tr>
+              <tr><td>Start a comment</td><td><code># comment</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>Understand what Earth is</h3>
+        <p>Earth source is transpiled to Python before execution. This gives Earth a familiar, expressive syntax while relying on the Python runtime for execution semantics. It is not a separate native machine-code compiler, and Python runtime behavior is relevant when using advanced language features.</p>
+        <div class="callout"><strong>When behavior is unclear:</strong> check syntax with <code>earth check</code>, run a small example with <code>earth</code>, and consult the project README and source for the installed version. Optional dependencies and platform-specific modules can affect what is available.</div>
+      </section>
 
-            <h2 class="section-heading" id="fullstack">7. Web & REST Backend (`backend.et`)</h2>
-            <p>
-                Earth includes a native HTTP API engine with high-throughput routing. Below is the master <code>backend.et</code> server implementation:
-            </p>
+      <section class="lesson" id="faq" data-search="faq frequently asked questions browser playground google launch seo windows linux mac python">
+        <p class="lesson-kicker">FAQ</p>
+        <h2>Frequently asked questions</h2>
+        <h3>Is Earth the same language as Python?</h3>
+        <p>No. Earth is its own source language and command-line experience, but its runtime transpiles Earth source into Python. Many syntax and runtime behaviors are Python-like; Earth also provides Earth-specific tooling and source extensions.</p>
+        <h3>Can I run Earth in this website?</h3>
+        <p>This is a static documentation site, so it does not execute submitted code in a browser. Use the local code lab to prepare a source file, install the Earth runtime, then run the file on your computer.</p>
+        <h3>Which operating systems are supported?</h3>
+        <p>The Python package supports platforms where its Python runtime and dependencies work. The bundled standalone <code>earth.exe</code> is specifically a Windows x64 executable; it is not the macOS or Linux installer.</p>
+        <h3>Do all standard-library modules work without installing anything?</h3>
+        <p>No. Many modules wrap Python standard-library features, while some facades rely on optional third-party packages or platform-specific functionality. Install the dependencies required by the modules your program imports.</p>
+        <h3>Can this site appear in Google Search?</h3>
+        <p>The page includes crawl-friendly HTML, a descriptive page title and metadata. To publish it, host the static site at a public URL. Then verify that URL in Google Search Console and submit the site’s sitemap. Search indexing and ranking are controlled by Google and are not guaranteed by the page itself.</p>
+      </section>
 
-            <div class="code-container">
-                <div class="code-header">
-                    <span class="code-lang">Earth Native REST Server (backend.et)</span>
-                    <div class="code-actions">
-                        <button class="btn-action" onclick="copyCode(this)">Copy</button>
-                    </div>
-                </div>
-                <pre class="code-block"><code>import bottle;
-import json;
-import time;
+      <p><a class="button secondary" href="#top">Back to top ↑</a></p>
+    </main>
 
-define api_status():
-    response = {
-        "engine": "Earth Engine",
-        "status": "online",
-        "timestamp": time.time(),
-        "code": 200
-    };
-    return json.dumps(response);
+    <aside class="right-rail" aria-label="On this page">
+      <p class="rail-title">On this page</p>
+      <ul class="rail-links">
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#start">Install Earth</a></li>
+        <li><a href="#fundamentals">Fundamentals</a></li>
+        <li><a href="#functions">Functions</a></li>
+        <li><a href="#collections">Collections</a></li>
+        <li><a href="#classes">Classes</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#reference">Quick reference</a></li>
+      </ul>
+      <div class="rail-note"><strong>New to Earth?</strong><p>Follow the lessons in order, and run each example with the Earth CLI as you go.</p></div>
+    </aside>
+  </div>
 
-define api_compute(a=10, b=20):
-    return json.dumps({
-        "sum": a + b,
-        "product": a * b,
-        "power": a ** 2
-    });
+  <footer class="footer">
+    <p>Earth Language learning guide · Built as a static, accessible documentation website.</p>
+    <p style="margin-top:5px">For installation details and version-specific behavior, refer to the project README and the Earth runtime for your version.</p>
+  </footer>
 
-define start_server(host="localhost", port=8082):
-    print(f"[*] Starting Earth Server on http://{host}:{port}...");
-    bottle.route("/api/status", "GET", callback=api_status);
-    bottle.route("/api/compute", "GET", callback=api_compute);
-    bottle.run(host=host, port=port, quiet=True);</code></pre>
-            </div>
+  <script>
+    (function () {
+      const search = document.getElementById("lesson-search");
+      const links = Array.from(document.querySelectorAll(".side-link"));
+      const lessons = Array.from(document.querySelectorAll("main .lesson"));
+      const emptyState = document.getElementById("empty-state");
+      const status = document.getElementById("search-status");
+      const menuButton = document.querySelector(".menu-toggle");
 
-            <h2 class="section-heading" id="cli">8. Master CLI Command Reference</h2>
-            <table class="complexity-table">
-                <thead>
-                    <tr>
-                        <th>Command</th>
-                        <th>Description</th>
-                        <th>Example</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td><code>earth &lt;file&gt;</code></td>
-                        <td>Executes an Earth script (<code>.sl</code>, <code>.et</code>, <code>.eh</code>, <code>.eth</code>)</td>
-                        <td><code>earth backend.et</code></td>
-                    </tr>
-                    <tr>
-                        <td><code>earth install</code></td>
-                        <td>Installs Earth globally into system PATH & registers file extensions</td>
-                        <td><code>earth install</code></td>
-                    </tr>
-                    <tr>
-                        <td><code>earth server [port]</code></td>
-                        <td>Starts the multi-threaded HTTP REST API server</td>
-                        <td><code>earth server 8080</code></td>
-                    </tr>
-                    <tr>
-                        <td><code>earth audit</code></td>
-                        <td>Executes full ecosystem integrity audit across 253 packages</td>
-                        <td><code>earth audit</code></td>
-                    </tr>
-                    <tr>
-                        <td><code>earth algorithms</code></td>
-                        <td>Validates advanced data structures and algorithms</td>
-                        <td><code>earth algorithms</code></td>
-                    </tr>
-                    <tr>
-                        <td><code>earth ide</code></td>
-                        <td>Launches the Earth Graphical Integrated Development Environment</td>
-                        <td><code>earth ide</code></td>
-                    </tr>
-                    <tr>
-                        <td><code>earth epip &lt;cmd&gt;</code></td>
-                        <td>Earth package manager (install, remove, list, update)</td>
-                        <td><code>earth epip list</code></td>
-                    </tr>
-                </tbody>
-            </table>
+      function filterLessons() {
+        const query = search.value.trim().toLowerCase();
+        let visible = 0;
+        lessons.forEach(function (lesson) {
+          const matches = !query || (lesson.innerText + " " + (lesson.dataset.search || "")).toLowerCase().includes(query);
+          lesson.hidden = !matches;
+          if (matches) visible += 1;
+        });
+        links.forEach(function (link) {
+          const section = document.querySelector(link.getAttribute("href"));
+          const matches = !query || (section && !section.hidden);
+          link.hidden = !matches;
+        });
+        emptyState.style.display = visible ? "none" : "block";
+        status.textContent = query ? visible + " lesson" + (visible === 1 ? "" : "s") + " found" : "";
+      }
 
-            <!-- In-Browser Playground -->
-            <h2 class="section-heading" id="playground">9. In-Browser Interactive Earth Playground</h2>
-            <p>
-                Test and execute Earth language code right inside your browser without needing any installation. Choose an example template below or write custom Earth script:
-            </p>
+      search.addEventListener("input", filterLessons);
 
-            <div class="playground-card">
-                <div class="playground-toolbar">
-                    <div style="display: flex; align-items: center; gap: 10px;">
-                        <label for="templateSelect" style="font-size: 13px; font-weight: 600; color: #94a3b8;">Template:</label>
-                        <select id="templateSelect" class="template-select" onchange="loadTemplate()">
-                            <option value="hello">Hello World & Boss Check</option>
-                            <option value="dsa">QuickSort & MergeSort</option>
-                            <option value="oop">Classes & Inheritance</option>
-                            <option value="math">Algorithms & Math Suite</option>
-                        </select>
-                    </div>
-                    <button class="btn-run" onclick="runEarthCode()">&#9654; Run Code (In Browser)</button>
-                </div>
+      document.querySelectorAll(".copy-btn").forEach(function (button) {
+        button.addEventListener("click", async function () {
+          const code = button.closest(".codebox").querySelector("pre code").innerText;
+          try {
+            await copyText(code);
+            button.textContent = "Copied";
+          } catch (error) {
+            button.textContent = "Copy unavailable";
+          }
+          window.setTimeout(function () { button.textContent = "Copy"; }, 1600);
+        });
+      });
 
-                <textarea id="earthEditor" class="editor-input" spellcheck="false">// Welcome to the Earth Interactive Web Playground
-print("Welcome to Earth!");
+      async function copyText(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          try {
+            await navigator.clipboard.writeText(text);
+            return;
+          } catch (error) {
+            // Use the selection-based fallback when clipboard permission is unavailable.
+          }
+        }
+        const temporary = document.createElement("textarea");
+        temporary.value = text;
+        temporary.setAttribute("readonly", "");
+        temporary.style.position = "fixed";
+        temporary.style.left = "-9999px";
+        document.body.appendChild(temporary);
+        temporary.select();
+        const copied = document.execCommand("copy");
+        temporary.remove();
+        if (!copied) throw new Error("Clipboard access is unavailable.");
+      }
 
-define greet(name):
-    print("Hello,", name);
-    if "-" in name:
-        print("Privilege Level: Administrator");
-    else:
-        print("Privilege Level: Standard Developer");
+      document.getElementById("copy-lab").addEventListener("click", async function () {
+        const labStatus = document.getElementById("lab-status");
+        try {
+          await copyText(document.getElementById("earth-editor").value);
+          labStatus.textContent = "Source copied.";
+        } catch (error) {
+          labStatus.textContent = "Could not copy. Select the code above and use Ctrl+C.";
+        }
+      });
 
-greet("Lead-Architect");</textarea>
+      document.getElementById("download-lab").addEventListener("click", function () {
+        const source = document.getElementById("earth-editor").value;
+        const file = new Blob([source], { type: "text/plain;charset=utf-8" });
+        const url = URL.createObjectURL(file);
+        const anchor = document.createElement("a");
+        anchor.href = url;
+        anchor.download = "hello.et";
+        anchor.click();
+        URL.revokeObjectURL(url);
+        document.getElementById("lab-status").textContent = "Downloaded hello.et. Run it with: earth hello.et";
+      });
 
-                <div class="terminal-display" id="terminalOutput">Terminal ready. Click 'Run Code' to execute.</div>
-            </div>
+      document.querySelectorAll(".video-card").forEach(function (card) {
+        const captions = card.dataset.captions.split("|");
+        const caption = card.querySelector(".video-caption");
+        const playButton = card.querySelector(".video-play");
+        const initialCaption = caption.textContent;
+        let currentStep = 0;
+        let timer = null;
+        let isPlaying = false;
 
-        </main>
+        function speak(text) {
+          if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) return;
+          window.speechSynthesis.cancel();
+          const voiceLine = new SpeechSynthesisUtterance(text);
+          voiceLine.rate = 0.95;
+          window.speechSynthesis.speak(voiceLine);
+        }
 
-        <!-- Right Side On-This-Page TOC -->
-        <aside class="toc">
-            <div class="toc-title">On this page</div>
-            <ul class="toc-links">
-                <li><a href="#intro">Overview</a></li>
-                <li><a href="#installation">Install earth.exe</a></li>
-                <li><a href="#quickstart">Quickstart</a></li>
-                <li><a href="#syntax">Syntax & Rules</a></li>
-                <li><a href="#inheritance">5 Forms of OOP</a></li>
-                <li><a href="#dsa">Algorithms & DSA</a></li>
-                <li><a href="#packages">253 Packages</a></li>
-                <li><a href="#fullstack">REST Server (.et)</a></li>
-                <li><a href="#cli">Master CLI</a></li>
-                <li><a href="#playground">Interactive Runner</a></li>
-            </ul>
+        function showStep() {
+          caption.textContent = captions[currentStep];
+          speak(captions[currentStep]);
+        }
 
-            <div style="margin-top: 36px; padding: 16px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px;">
-                <div style="font-size: 12px; font-weight: 700; color: #fff; margin-bottom: 6px;">Ready to code?</div>
-                <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 12px;">Get the global binary compiler for Windows:</p>
-                <a href="./earth.exe" download="earth.exe" style="display: block; text-align: center; background: var(--primary); color: #fff; padding: 8px; border-radius: 6px; font-size: 12px; font-weight: 700; text-decoration: none;">Download Binary</a>
-            </div>
-        </aside>
+        function stopPlayback(completed) {
+          window.clearInterval(timer);
+          timer = null;
+          isPlaying = false;
+          card.classList.remove("is-playing");
+          playButton.setAttribute("aria-pressed", "false");
+          playButton.textContent = completed ? "Replay lesson" : "Play lesson";
+          if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+          if (completed) caption.textContent = "Lesson complete. Press Replay to watch again.";
+        }
 
-    </div>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <p>&copy; 2026 Earth Programming Language. Released under open-source license.</p>
-        <p style="margin-top: 6px;">Hosted on GitHub Pages &bull; Single-Binary Standalone Engine &bull; <a href="#installation">Install earth.exe</a></p>
-    </footer>
-
-    <!-- Interactive Client-side Script -->
-    <script>
-        function copyCode(btn) {
-            const pre = btn.closest('.code-container').querySelector('pre code');
-            if (pre) {
-                navigator.clipboard.writeText(pre.innerText).then(() => {
-                    const orig = btn.innerText;
-                    btn.innerText = "Copied!";
-                    setTimeout(() => btn.innerText = orig, 1500);
-                });
+        function startPlayback() {
+          if (currentStep >= captions.length) currentStep = 0;
+          isPlaying = true;
+          card.classList.add("is-playing");
+          playButton.setAttribute("aria-pressed", "true");
+          playButton.textContent = "Pause lesson";
+          showStep();
+          timer = window.setInterval(function () {
+            currentStep += 1;
+            if (currentStep >= captions.length) {
+              stopPlayback(true);
+              return;
             }
+            showStep();
+          }, 6000);
         }
 
-        const templates = {
-            hello: `// Welcome to the Earth Interactive Web Playground
-print("Welcome to Earth!");
+        playButton.addEventListener("click", function () {
+          if (isPlaying) {
+            window.clearInterval(timer);
+            timer = null;
+            isPlaying = false;
+            card.classList.remove("is-playing");
+            playButton.setAttribute("aria-pressed", "false");
+            playButton.textContent = "Resume lesson";
+            if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+            return;
+          }
+          startPlayback();
+        });
 
-define greet(name):
-    print("Hello,", name);
-    if "-" in name:
-        print("Privilege Level: Administrator");
-    else:
-        print("Privilege Level: Standard Developer");
+        card.querySelector(".video-restart").addEventListener("click", function () {
+          stopPlayback(false);
+          currentStep = 0;
+          caption.textContent = initialCaption;
+          startPlayback();
+        });
+      });
 
-greet("Lead-Architect");`,
+      menuButton.addEventListener("click", function () {
+        const open = document.body.classList.toggle("menu-open");
+        menuButton.setAttribute("aria-expanded", String(open));
+      });
 
-            dsa: `// Earth Language QuickSort Implementation
-define quickSort(a):
-    if len(a) <= 1:
-        return a;
-    pivot = a[len(a) // 2];
-    left = [x for x in a if x < pivot];
-    middle = [x for x in a if x == pivot];
-    right = [x for x in a if x > pivot];
-    return quickSort(left) + middle + quickSort(right);
+      links.forEach(function (link) {
+        link.addEventListener("click", function () {
+          document.body.classList.remove("menu-open");
+          menuButton.setAttribute("aria-expanded", "false");
+          links.forEach(function (item) { item.classList.remove("active"); });
+          link.classList.add("active");
+        });
+      });
 
-numbers = [99, 14, 55, 2, 78, 31, 8];
-print("Original Array:", numbers);
-print("Sorted Array:  ", quickSort(numbers));`,
-
-            oop: `// Earth Language Multi-Inheritance Demo
-class Hardware:
-    define get_hw(self): return "Quantum Core 4GHz";
-
-class Network:
-    define get_net(self): return "10Gbps Fiber Uplink";
-
-class EarthNode(Hardware, Network):
-    define status(self):
-        return "Node Online with " + self.get_hw() + " & " + self.get_net();
-
-node = EarthNode();
-print(node.status());`,
-
-            math: `// Earth Advanced Math Suite
-define factorial(n):
-    if n <= 1: return 1;
-    return n * factorial(n - 1);
-
-define fibonacci(n):
-    if n <= 0: return 0;
-    if n == 1: return 1;
-    return fibonacci(n - 1) + fibonacci(n - 2);
-
-print("Factorial of 6:", factorial(6));
-print("Fibonacci(10):", fibonacci(10));`
-        };
-
-        function loadTemplate() {
-            const key = document.getElementById('templateSelect').value;
-            if (templates[key]) {
-                document.getElementById('earthEditor').value = templates[key];
-            }
+      document.addEventListener("keydown", function (event) {
+        if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+          event.preventDefault();
+          search.focus();
         }
-
-        function runEarthCode() {
-            const code = document.getElementById('earthEditor').value;
-            const term = document.getElementById('terminalOutput');
-            term.innerHTML = "<span style='color: #94a3b8;'>[*] Compiling and executing Earth script in browser...</span>\n";
-            
-            setTimeout(() => {
-                let logs = [];
-                const mockPrint = (...args) => {
-                    logs.push(args.map(a => typeof a === 'object' ? JSON.stringify(a) : a).join(' '));
-                };
-
-                try {
-                    // Client-side Earth transpiler simulation
-                    let jsCode = code
-                        .replace(/\bdefine\s+([a-zA-Z0-9_]+)\s*\(([^)]*)\):/g, 'function $1($2) {')
-                        .replace(/\bclass\s+([a-zA-Z0-9_]+)(\(([^)]*)\))?:/g, 'class $1 {')
-                        .replace(/\bif\s+([^:]+):/g, 'if ($1) {')
-                        .replace(/\belif\s+([^:]+):/g, '} else if ($1) {')
-                        .replace(/\belse\s*:/g, '} else {')
-                        .replace(/\bfor\s+([a-zA-Z0-9_]+)\s+in\s+([^:]+):/g, 'for (let $1 of $2) {')
-                        .replace(/\bwhile\s+([^:]+):/g, 'while ($1) {')
-                        .replace(/\bprint\s*\(/g, 'mockPrint(')
-                        .replace(/len\(([^)]+)\)/g, '$1.length')
-                        .replace(/self\./g, 'this.')
-                        .replace(/\bin\b/g, 'in')
-                        .replace(/;/g, ';');
-
-                    // Wrap in safe execution sandbox
-                    const runner = new Function('mockPrint', `
-                        const len = (x) => x ? (x.length || Object.keys(x).length) : 0;
-                        try {
-                            ${jsCode}
-                        } catch(err) {
-                            mockPrint("[Earth Runtime Output]:");
-                            // Fallback simulation for non-JS Pythonic constructs
-                            const lines = ${JSON.stringify(code.split('\n'))};
-                            for (let l of lines) {
-                                let m = l.match(/print\\((.*)\\)/);
-                                if (m) {
-                                    try {
-                                        let val = eval(m[1].replace(/;/g, ''));
-                                        mockPrint(val);
-                                    } catch(e) {
-                                        mockPrint(m[1].replace(/["']/g, ''));
-                                    }
-                                }
-                            }
-                        }
-                    `);
-                    runner(mockPrint);
-
-                    if (logs.length > 0) {
-                        term.innerText = logs.join('\n');
-                    } else {
-                        term.innerText = "[*] Execution complete (0 output bytes).";
-                    }
-                } catch(e) {
-                    term.innerText = "[Error] " + e.message;
-                }
-            }, 120);
+        if (event.key === "Escape" && document.activeElement === search) {
+          search.value = "";
+          filterLessons();
+          search.blur();
         }
-
-        function filterTopics() {
-            const query = document.getElementById('searchInput').value.toLowerCase();
-            const items = document.querySelectorAll('.nav-item');
-            items.forEach(item => {
-                const text = item.innerText.toLowerCase();
-                if (text.includes(query)) {
-                    item.style.display = 'flex';
-                } else {
-                    item.style.display = 'none';
-                }
-            });
-        }
-    </script>
+      });
+    }());
+  </script>
 </body>
 </html>
